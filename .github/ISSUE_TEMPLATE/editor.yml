@@ -8,7 +8,7 @@ body:
       value: |
         После отправки тебе придёт **приглашение в репозиторий**.
 
-        Открой его здесь: https://github.com/vakumchik/tbankvzlom/invitations
+        Открой его здесь: https://github.com/vakumchik/NeuXue/invitations
 
         Дальше сможешь заливать файлы напрямую, без fork.
   - type: checkboxes

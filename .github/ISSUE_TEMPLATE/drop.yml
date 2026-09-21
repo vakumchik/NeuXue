@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Прикрепи файл ниже (до 25 МБ). Если файл больше — лучше [pull request в uploads](https://github.com/vakumchik/tbankvzlom/upload/main/uploads).
+        Прикрепи файл ниже (до 25 МБ). Если файл больше — лучше [pull request в uploads](https://github.com/vakumchik/NeuXue/upload/main/uploads).
   - type: textarea
     id: note
     attributes:

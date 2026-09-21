@@ -4,7 +4,7 @@
 
 ## Самый простой путь
 
-1. Открой https://github.com/vakumchik/tbankvzlom/upload/main/uploads
+1. Открой https://github.com/vakumchik/NeuXue/upload/main/uploads
 2. Войди в GitHub, если попросит.
 3. Если GitHub предлагает Fork — нажми Fork.
 4. Перетащи файл и сделай Commit → Create pull request.

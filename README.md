@@ -1,22 +1,22 @@
 <div align="center">
 
-<img src="docs/assets/banner.jpg" alt="tbankvzlom" width="100%">
+<img src="docs/assets/banner.jpg" alt="NeuXue" width="100%">
 
-# tbankvzlom
+# NeuXue
 
 **Общий ящик.** Есть ссылка — можно смотреть. Есть GitHub-аккаунт — можно закинуть файл.
 
-[![public](https://img.shields.io/badge/доступ-по_ссылке-111111?style=for-the-badge&labelColor=FFDD2D&color=111111)](https://github.com/vakumchik/tbankvzlom)
-[![upload](https://img.shields.io/badge/закинуть_файл-uploads-111111?style=for-the-badge&labelColor=FFDD2D&color=111111)](https://github.com/vakumchik/tbankvzlom/upload/main/uploads)
+[![public](https://img.shields.io/badge/доступ-по_ссылке-111111?style=for-the-badge&labelColor=FFDD2D&color=111111)](https://github.com/vakumchik/NeuXue)
+[![upload](https://img.shields.io/badge/закинуть_файл-uploads-111111?style=for-the-badge&labelColor=FFDD2D&color=111111)](https://github.com/vakumchik/NeuXue/upload/main/uploads)
 [![license](https://img.shields.io/badge/license-MIT-111111?style=for-the-badge&labelColor=FFDD2D&color=111111)](LICENSE)
 
 <br>
 
-**[＋ Добавить файл](https://github.com/vakumchik/tbankvzlom/upload/main/uploads)**
+**[＋ Добавить файл](https://github.com/vakumchik/NeuXue/upload/main/uploads)**
 &nbsp;·&nbsp;
-**[Стать редактором](https://vakumchik.github.io/tbankvzlom/editor.html)**
+**[Стать редактором](https://vakumchik.github.io/NeuXue/editor.html)**
 &nbsp;·&nbsp;
-**[Открыть папку uploads](https://github.com/vakumchik/tbankvzlom/tree/main/uploads)**
+**[Открыть папку uploads](https://github.com/vakumchik/NeuXue/tree/main/uploads)**
 
 </div>
 
@@ -26,18 +26,18 @@
 
 Отправь другу это:
 
-**https://vakumchik.github.io/tbankvzlom/editor.html**
+**https://vakumchik.github.io/NeuXue/editor.html**
 
 или напрямую форму GitHub:
 
-**https://github.com/vakumchik/tbankvzlom/issues/new?template=editor.yml**
+**https://github.com/vakumchik/NeuXue/issues/new?template=editor.yml**
 
 Человек жмёт Submit → приходит приглашение → он принимает его на  
-https://github.com/vakumchik/tbankvzlom/invitations  
+https://github.com/vakumchik/NeuXue/invitations  
 и может заливать файлы без fork.
 
 Добавить кого-то вручную (только владелец):  
-https://github.com/vakumchik/tbankvzlom/settings/access
+https://github.com/vakumchik/NeuXue/settings/access
 
 ---
 
@@ -47,7 +47,7 @@ https://github.com/vakumchik/tbankvzlom/settings/access
 
 | Шаг | Что нажать |
 | :---: | --- |
-| **1** | Открой **[эту ссылку](https://github.com/vakumchik/tbankvzlom/upload/main/uploads)** |
+| **1** | Открой **[эту ссылку](https://github.com/vakumchik/NeuXue/upload/main/uploads)** |
 | **2** | Если GitHub попросит войти — войди (аккаунт бесплатный) |
 | **3** | Если предложит **Fork** — согласись. Это копия, чтобы ты мог залить файл |
 | **4** | Перетащи файл в окно или нажми *choose your files* |
@@ -64,7 +64,7 @@ https://github.com/vakumchik/tbankvzlom/settings/access
 <details>
 <summary><b>Через Issue</b> — если лень делать fork</summary>
 
-1. [New issue](https://github.com/vakumchik/tbankvzlom/issues/new?template=drop.yml)
+1. [New issue](https://github.com/vakumchik/NeuXue/issues/new?template=drop.yml)
 2. Прикрепи файл (до 25 МБ)
 3. Отправь. Разберём и положим в `uploads/`
 
@@ -74,8 +74,8 @@ https://github.com/vakumchik/tbankvzlom/settings/access
 <summary><b>С компьютера, через git</b></summary>
 
 ```bash
-git clone https://github.com/vakumchik/tbankvzlom.git
-cd tbankvzlom
+git clone https://github.com/vakumchik/NeuXue.git
+cd NeuXue
 git checkout -b drop/my-file
 cp ~/Desktop/файл.pdf uploads/
 git add uploads/
@@ -94,12 +94,12 @@ git push -u origin drop/my-file
 - Кладём файлы **только** в [`uploads/`](uploads)
 - Не трогаем `.github/`, README и чужие файлы — такие PR бот отклонит
 - Секреты, пароли, ключи, чужие паспорта — нельзя
-- Это **не** банк, **не** взлом и **не** фишинг. Название — шутка. Т-Банк здесь ни при чём
+- Общий ящик курса **NeuXue**. Не клади пароли, ключи и чужие документы
 
 ---
 
 <div align="center">
 
-сайт-визитка: **[vakumchik.github.io/tbankvzlom](https://vakumchik.github.io/tbankvzlom)**
+сайт-визитка: **[vakumchik.github.io/NeuXue](https://vakumchik.github.io/NeuXue)**
 
 </div>
