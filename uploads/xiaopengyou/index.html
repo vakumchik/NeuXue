@@ -1,0 +1,2493 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8ed">
+<meta name="description" content="Learn Chinese through everyday conversations. Explore six locations, practice 18 dialogues and collect useful phrases.">
+<title>小朋友</title>
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+<style>
+* { box-sizing:border-box; } html { background:#e9e9dc; } body { margin:0 auto; max-width:500px; min-height:100vh; box-shadow:0 0 70px #263b2420; }
+button,input { font-family:inherit; border:0; cursor:pointer; } input { cursor:text; }
+body { background: #fff8ed; color: #173d29; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+button::after { border: none; }
+
+body { font-size: calc(28 * var(--rpx)); }
+.app { min-height:100vh; padding-bottom:calc(150 * var(--rpx)); background:#fff8ed; }
+view,text,button,input { box-sizing:border-box; }
+button { font:inherit; border-radius:0; color:inherit; margin:0; padding:0; background:transparent; line-height:1.35; }
+button[disabled] { opacity:.45; color:inherit; }
+.padded { padding:calc(38 * var(--rpx)) calc(36 * var(--rpx)); }
+.title { font-size:calc(52 * var(--rpx)); font-weight:750; letter-spacing:calc(-1.6 * var(--rpx)); line-height:1.15; margin:calc(8 * var(--rpx)) 0 calc(14 * var(--rpx)); }
+.subtitle { font-size:calc(27 * var(--rpx)); color:#626b5b; line-height:1.55; }
+.small { font-size:calc(24 * var(--rpx)); color:#747367; line-height:1.5; }
+.eyebrow { font-size:calc(19 * var(--rpx)); letter-spacing:calc(2 * var(--rpx)); color:#8d896b; font-weight:600; }
+.centered { text-align:center; }
+.primary,.outline { display:flex; align-items:center; justify-content:center; width:100%; min-height:calc(100 * var(--rpx)); border-radius:calc(24 * var(--rpx)); margin-top:calc(26 * var(--rpx)); padding:calc(24 * var(--rpx)); font-weight:650; font-size:calc(30 * var(--rpx)); }
+.primary { color:#fff9ed; background:#34774b; box-shadow:0 calc(6 * var(--rpx)) calc(14 * var(--rpx)) #1a5b2512; }
+.primary text { margin-left:auto; }
+.primary[disabled] { background:#8b9b80; color:white; }
+.outline { border:calc(2 * var(--rpx)) solid #b1c5a5; color:#2f643d; }
+.text-button { display:block; margin:calc(24 * var(--rpx)) auto; padding:calc(6 * var(--rpx)) calc(12 * var(--rpx)); font-size:calc(27 * var(--rpx)); color:#496449; }
+.map-heading { padding:calc(32 * var(--rpx)) calc(36 * var(--rpx)) calc(20 * var(--rpx)); text-align:center; }
+.map-heading .title { margin-top:calc(12 * var(--rpx)); }
+.journey { display:flex; justify-content:space-between; color:#7f806c; font-size:calc(21 * var(--rpx)); margin-top:calc(24 * var(--rpx)); }
+.city { height:calc(740 * var(--rpx)); position:relative; overflow:hidden; background:#e9edd6; }
+.city-image { width:100%; height:100%; display:block; }
+.map-pin { position:absolute; transform:translate(-50%,-50%); background:#fffbef; border:calc(3 * var(--rpx)) solid #fff9ee; border-radius:calc(34 * var(--rpx)); padding:calc(8 * var(--rpx)) calc(23 * var(--rpx)); box-shadow:0 calc(4 * var(--rpx)) calc(12 * var(--rpx)) #24432335; font-size:calc(26 * var(--rpx)); font-weight:700; white-space:nowrap; overflow:visible; }
+.is-selected { color:white; border-color:#3b7349; background:#3b7349; }
+.pin-dot { position:absolute; bottom:calc(54 * var(--rpx)); left:50%; transform:translateX(-50%); color:#34774b; font-size:calc(40 * var(--rpx)); text-shadow:0 0 calc(3 * var(--rpx)) white; }
+.pin-check { color:#34774b; }
+.is-selected .pin-check { color:white; }
+.selected-place { padding:calc(26 * var(--rpx)) calc(30 * var(--rpx)) calc(10 * var(--rpx)); background:#fff8ed; margin-top:calc(-20 * var(--rpx)); border-radius:calc(32 * var(--rpx)) calc(32 * var(--rpx)) 0 0; position:relative; }
+.place-top { display:flex; align-items:center; }
+.place-thumb { width:calc(116 * var(--rpx)); height:calc(106 * var(--rpx)); border-radius:calc(22 * var(--rpx)); flex-shrink:0; object-fit:cover; object-position:center; }
+.place-copy { margin-left:calc(22 * var(--rpx)); }
+.location-name { font-size:calc(39 * var(--rpx)); font-weight:700; margin-bottom:calc(8 * var(--rpx)); }
+.location-name text { font-size:calc(26 * var(--rpx)); color:#8c8a6d; margin-left:calc(12 * var(--rpx)); font-weight:400; }
+.resume { margin:calc(20 * var(--rpx)) auto calc(6 * var(--rpx)); color:#567851; font-size:calc(23 * var(--rpx)); padding:calc(10 * var(--rpx)); }
+.bottom-nav { position:fixed; bottom:0; left:0; right:0; display:flex; background:#fff8edf5; border-top:calc(1 * var(--rpx)) solid #e8dfcb; padding:calc(14 * var(--rpx)) 0; padding-bottom:calc(calc(14 * var(--rpx)) + env(safe-area-inset-bottom)); z-index:20; }
+.nav-item { width:33.333%; display:flex; flex-direction:column; align-items:center; font-size:calc(21 * var(--rpx)); color:#7f806e; }
+.nav-icon { display:block; font-size:calc(43 * var(--rpx)); line-height:1.2; margin-bottom:calc(5 * var(--rpx)); }
+.nav-active { color:#2c6c40; font-weight:700; }
+.nav-active::before { content:''; position:absolute; bottom:calc(4 * var(--rpx)); width:calc(40 * var(--rpx)); height:calc(4 * var(--rpx)); border-radius:calc(4 * var(--rpx)); background:#34774b; }
+.page-top { display:flex; align-items:center; gap:calc(20 * var(--rpx)); padding:calc(22 * var(--rpx)) calc(30 * var(--rpx)); font-size:calc(32 * var(--rpx)); font-weight:650; }
+.back { font-size:calc(45 * var(--rpx)); width:calc(50 * var(--rpx)); height:calc(52 * var(--rpx)); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.quiet { margin-left:auto; color:#94957b; font-weight:400; font-size:calc(28 * var(--rpx)); }
+.location-hero { width:100%; height:calc(340 * var(--rpx)); display:block; object-fit:cover; }
+.location-screen .padded { padding-top:calc(34 * var(--rpx)); }
+.location-screen .title { font-size:calc(43 * var(--rpx)); }
+.lesson-row { display:flex; align-items:center; width:100%; text-align:left; border-top:calc(1 * var(--rpx)) solid #e2dbc8; padding:calc(28 * var(--rpx)) 0; }
+.lesson-row:first-of-type { margin-top:calc(30 * var(--rpx)); }
+.lesson-seal { display:flex; align-items:center; justify-content:center; width:calc(70 * var(--rpx)); height:calc(70 * var(--rpx)); border:calc(2 * var(--rpx)) solid #d5c6a9; border-radius:50%; color:#a4885d; margin-right:calc(22 * var(--rpx)); flex-shrink:0; font-size:calc(28 * var(--rpx)); }
+.completed-seal { background:#e2ebd6; color:#34774b; border-color:#9bb68a; }
+.lesson-copy { flex:1; }
+.lesson-name { font-size:calc(29 * var(--rpx)); font-weight:650; margin-bottom:calc(5 * var(--rpx)); }
+.lesson-meta { color:#9c9076; font-size:calc(21 * var(--rpx)); margin-top:calc(7 * var(--rpx)); }
+.arrow { color:#568257; font-size:calc(31 * var(--rpx)); margin-left:calc(15 * var(--rpx)); }
+.learning-note { font-size:calc(23 * var(--rpx)); line-height:1.6; color:#8b8671; margin:calc(20 * var(--rpx)) 0; }
+.dialogue-title { flex:1; }
+.dialogue-title .small { font-weight:400; font-size:calc(21 * var(--rpx)); margin-top:calc(4 * var(--rpx)); }
+.turn-count { color:#8f9078; font-size:calc(24 * var(--rpx)); font-weight:400; }
+.progress { height:calc(6 * var(--rpx)); background:#ded8bf; }
+.progress-fill { height:100%; background:#4d8c56; transition:width .25s ease; }
+.dialogue-hero { height:calc(290 * var(--rpx)); width:100%; display:block; object-fit:cover; }
+.dialogue-body { padding:0 calc(30 * var(--rpx)) calc(20 * var(--rpx)); }
+.speech { position:relative; background:#fffcf4; border:calc(1 * var(--rpx)) solid #e6ddc9; border-radius:calc(25 * var(--rpx)); padding:calc(24 * var(--rpx)) calc(26 * var(--rpx)) calc(15 * var(--rpx)); margin-top:calc(-30 * var(--rpx)); box-shadow:0 calc(7 * var(--rpx)) calc(18 * var(--rpx)) #6d704714; }
+.speech::before { content:''; position:absolute; top:calc(-17 * var(--rpx)); left:calc(42 * var(--rpx)); width:calc(30 * var(--rpx)); height:calc(30 * var(--rpx)); transform:rotate(45deg); background:#fffcf4; }
+.speaker { font-size:calc(18 * var(--rpx)); letter-spacing:calc(1 * var(--rpx)); text-transform:uppercase; color:#9a8b6a; margin-bottom:calc(9 * var(--rpx)); }
+.speech-top,.phrase-top { display:flex; align-items:center; gap:calc(16 * var(--rpx)); }
+.chinese { flex:1; font-size:calc(39 * var(--rpx)); line-height:1.5; font-weight:650; }
+.audio-button { display:flex; align-items:center; justify-content:center; font-size:calc(37 * var(--rpx)); width:calc(72 * var(--rpx)); height:calc(72 * var(--rpx)); min-width:calc(72 * var(--rpx)); color:#34774b; background:#e9eedb; border-radius:50%; }
+.pinyin { font-size:calc(25 * var(--rpx)); color:#787864; line-height:1.6; margin-top:calc(6 * var(--rpx)); }
+.translation { color:#444d3f; font-size:calc(26 * var(--rpx)); line-height:1.5; margin-top:calc(4 * var(--rpx)); }
+.save-inline { display:block; margin-left:auto; color:#718960; font-size:calc(21 * var(--rpx)); padding:calc(14 * var(--rpx)) 0 calc(3 * var(--rpx)) calc(10 * var(--rpx)); }
+.translation-toggle { display:block; width:auto; text-align:left; color:#34774b; font-size:calc(24 * var(--rpx)); padding:calc(16 * var(--rpx)) 0 calc(10 * var(--rpx)); min-height:calc(64 * var(--rpx)); }
+.reply-heading { display:flex; align-items:center; justify-content:space-between; margin:calc(28 * var(--rpx)) 0 calc(16 * var(--rpx)); font-size:calc(30 * var(--rpx)); font-weight:700; }
+.hint-button { font-size:calc(22 * var(--rpx)); font-weight:400; color:#7c885f; padding:calc(8 * var(--rpx)) 0 calc(8 * var(--rpx)) calc(15 * var(--rpx)); }
+.hint { color:#7d714f; line-height:1.6; font-size:calc(24 * var(--rpx)); margin-bottom:calc(16 * var(--rpx)); }
+.answer { display:flex; align-items:center; text-align:left; width:100%; background:#fffaf0; border:calc(2 * var(--rpx)) solid #e1d6bf; padding:calc(20 * var(--rpx)) calc(22 * var(--rpx)); border-radius:calc(21 * var(--rpx)); margin-bottom:calc(15 * var(--rpx)); }
+.answer-copy { flex:1; }
+.answer-choice { display:flex; align-items:center; flex:1; min-width:0; text-align:left; }
+.answer .answer-audio { width:calc(60 * var(--rpx)); height:calc(60 * var(--rpx)); min-width:calc(60 * var(--rpx)); font-size:calc(32 * var(--rpx)); margin-right:calc(18 * var(--rpx)); }
+.answer-zh { font-size:calc(32 * var(--rpx)); line-height:1.5; font-weight:600; flex:1; }
+.answer-py { font-size:calc(21 * var(--rpx)); color:#88806d; line-height:1.5; margin-top:calc(4 * var(--rpx)); }
+.answer-en { font-size:calc(24 * var(--rpx)); color:#666b5c; line-height:1.45; margin-top:calc(4 * var(--rpx)); }
+.radio { border:calc(2 * var(--rpx)) solid #b8af97; width:calc(31 * var(--rpx)); height:calc(31 * var(--rpx)); border-radius:50%; display:flex; justify-content:center; align-items:center; margin-left:calc(18 * var(--rpx)); flex-shrink:0; }
+.radio-dot { width:calc(13 * var(--rpx)); height:calc(13 * var(--rpx)); border-radius:50%; background:#34774b; flex-shrink:0; }
+.answer-selected { border-color:#3a784c; background:#f0f3e5; }
+.answer-selected .radio { border-color:#3a784c; }
+.answer-error { border-color:#bc8b67; background:#fff0df; }
+.feedback { line-height:1.6; font-size:calc(25 * var(--rpx)); color:#986a44; padding:calc(6 * var(--rpx)) 0; }
+.exit-note { margin:calc(20 * var(--rpx)) 0; text-align:center; color:#9b9680; font-size:calc(21 * var(--rpx)); }
+.dialogue-screen + .bottom-nav { display:none; }
+.result-screen { padding-top:calc(55 * var(--rpx)); }
+.stamp { width:calc(200 * var(--rpx)); height:calc(200 * var(--rpx)); border:calc(5 * var(--rpx)) double #bd7853; border-radius:50%; color:#bd7853; margin:0 auto calc(34 * var(--rpx)); text-align:center; display:flex; flex-direction:column; justify-content:center; align-items:center; transform:rotate(-9deg); background:#f7ecd9; }
+.stamp-zh { font-size:calc(46 * var(--rpx)); font-weight:700; }
+.stamp-name { text-transform:uppercase; font-size:calc(20 * var(--rpx)); letter-spacing:calc(2 * var(--rpx)); margin-top:calc(3 * var(--rpx)); }
+.stamp-check { font-size:calc(33 * var(--rpx)); }
+.result-screen .title { font-size:calc(45 * var(--rpx)); }
+.result-meta { font-size:calc(23 * var(--rpx)); color:#8c8b73; text-align:center; margin:calc(15 * var(--rpx)) 0 calc(35 * var(--rpx)); }
+.section-title { font-size:calc(29 * var(--rpx)); font-weight:650; line-height:1.4; }
+.phrase { padding:calc(24 * var(--rpx)) 0; border-bottom:calc(1 * var(--rpx)) solid #e3dcc7; }
+.phrase .audio-button { width:calc(60 * var(--rpx)); height:calc(60 * var(--rpx)); min-width:calc(60 * var(--rpx)); font-size:calc(32 * var(--rpx)); }
+.word-meta { color:#8c9674; font-size:calc(20 * var(--rpx)); margin-bottom:calc(8 * var(--rpx)); }
+.search-wrap { margin-top:calc(25 * var(--rpx)); }
+.search { width:100%; background:#f3ecdd; padding:calc(22 * var(--rpx)) calc(24 * var(--rpx)); height:calc(86 * var(--rpx)); border-radius:calc(18 * var(--rpx)); font-size:calc(25 * var(--rpx)); color:#36583b; }
+.filters { display:flex; flex-wrap:wrap; gap:calc(12 * var(--rpx)); margin:calc(24 * var(--rpx)) 0 calc(10 * var(--rpx)); }
+.filter { border-radius:calc(22 * var(--rpx)); border:calc(1 * var(--rpx)) solid #ddd7c1; padding:calc(10 * var(--rpx)) calc(18 * var(--rpx)); font-size:calc(22 * var(--rpx)); color:#878671; }
+.filter-active { color:white; background:#52774b; border-color:#52774b; }
+.empty { text-align:center; padding:calc(85 * var(--rpx)) calc(5 * var(--rpx)) calc(20 * var(--rpx)); }
+.empty-symbol { font-size:calc(82 * var(--rpx)); color:#aebc8d; margin:calc(15 * var(--rpx)) auto calc(32 * var(--rpx)); }
+.empty .subtitle { margin-top:calc(14 * var(--rpx)); }
+.review-screen .page-top { padding:0 0 calc(30 * var(--rpx)); }
+.review-screen .page-top text:nth-child(2) { flex:1; }
+.review-content { margin-top:calc(40 * var(--rpx)); text-align:center; }
+.review-card { padding:calc(60 * var(--rpx)) calc(25 * var(--rpx)); min-height:calc(390 * var(--rpx)); margin:calc(24 * var(--rpx)) 0 calc(36 * var(--rpx)); border-top:calc(1 * var(--rpx)) solid #e2dac6; border-bottom:calc(1 * var(--rpx)) solid #e2dac6; }
+.review-zh { font-size:calc(48 * var(--rpx)); line-height:1.6; margin-bottom:calc(20 * var(--rpx)); font-weight:650; }
+.review-card .audio-button { margin:calc(10 * var(--rpx)) auto calc(25 * var(--rpx)); }
+.setting-row { display:flex; align-items:center; justify-content:space-between; padding:calc(29 * var(--rpx)) 0; border-bottom:calc(1 * var(--rpx)) solid #e2dac6; gap:calc(22 * var(--rpx)); }
+.setting-row .small { margin-top:calc(5 * var(--rpx)); }
+.setting-row switch { flex-shrink:0; transform:scale(.85); transform-origin:right; }
+.settings-screen>.subtitle { margin-bottom:calc(25 * var(--rpx)); }
+.passport-heading { margin-top:calc(40 * var(--rpx)); margin-bottom:calc(14 * var(--rpx)); }
+.passport { display:flex; flex-wrap:wrap; gap:calc(22 * var(--rpx)); margin:calc(26 * var(--rpx)) 0 calc(45 * var(--rpx)); }
+.passport-stamp { width:calc(33.333% - calc(15 * var(--rpx))); border:calc(2 * var(--rpx)) dashed #d2cbb7; border-radius:50%; aspect-ratio:1; display:flex; flex-direction:column; justify-content:center; align-items:center; color:#b0aa96; padding:calc(15 * var(--rpx)); }
+.passport-stamp view { font-size:calc(32 * var(--rpx)); margin-bottom:calc(5 * var(--rpx)); }
+.passport-stamp text { font-size:calc(19 * var(--rpx)); }
+.earned { color:#b47753; background:#f7ecd9; border-color:#b47753; border-style:solid; }
+.about { border-top:calc(1 * var(--rpx)) solid #e2dac6; padding-top:calc(24 * var(--rpx)); }
+.about-name { font-size:calc(34 * var(--rpx)); font-weight:650; margin-bottom:calc(8 * var(--rpx)); }
+.notice { position:relative; padding:calc(18 * var(--rpx)) calc(26 * var(--rpx)); font-size:calc(23 * var(--rpx)); background:#fae3c9; color:#885c30; z-index:22; }
+
+.bottom-nav { max-width:500px; margin:auto; padding-bottom:max(8px,env(safe-area-inset-bottom),var(--telegram-bottom-inset,0px)); }
+.brand-header { background:#fff8ed; height:56px; padding:16px 22px; border-bottom:1px solid #e6decb; font-size:21px; font-weight:650; letter-spacing:2px; }
+.in-telegram .brand-header { display:none; }
+.in-telegram .app { min-height:var(--tg-viewport-stable-height,100vh); }
+.preview-switch { appearance:none; width:48px; height:28px; border-radius:20px; background:#cccbb9; position:relative; padding:0; }
+.preview-switch::after { content:''; position:absolute; width:22px; height:22px; background:white; border-radius:50%; top:3px; left:3px; transition:left .15s; }
+.preview-switch:checked { background:#34774b; } .preview-switch:checked::after { left:23px; }
+.toast { position:fixed; z-index:100; left:50%; bottom:120px; transform:translateX(-50%); background:#263c2bec; color:white; padding:15px 20px; border-radius:12px; max-width:85vw; font-size:14px; }
+</style></head>
+<body><header class="brand-header">小朋友</header><main id="root"></main>
+<script>
+const gameContent = (()=>{ const module={exports:{}}; module.exports = {
+  "locations": [
+    {
+      "id": "store",
+      "name": "Store",
+      "zh": "商店",
+      "description": "A little shopping, a little Chinese.",
+      "x": 20,
+      "y": 21,
+      "icon": "bag",
+      "partner": "Shop assistant"
+    },
+    {
+      "id": "cafe",
+      "name": "Cafe",
+      "zh": "咖啡馆",
+      "description": "Your next conversation starts with coffee.",
+      "x": 48,
+      "y": 40,
+      "icon": "cup",
+      "partner": "Barista"
+    },
+    {
+      "id": "airport",
+      "name": "Airport",
+      "zh": "机场",
+      "description": "Find your way to your next adventure.",
+      "x": 80,
+      "y": 22,
+      "icon": "plane",
+      "partner": "Airport employee"
+    },
+    {
+      "id": "hotel",
+      "name": "Hotel",
+      "zh": "酒店",
+      "description": "Make yourself at home in Chinese.",
+      "x": 19,
+      "y": 59,
+      "icon": "bed",
+      "partner": "Receptionist"
+    },
+    {
+      "id": "transport",
+      "name": "Transport",
+      "zh": "交通",
+      "description": "A few words can take you a long way.",
+      "x": 80,
+      "y": 61,
+      "icon": "bus",
+      "partner": "Bus driver"
+    },
+    {
+      "id": "hospital",
+      "name": "Hospital",
+      "zh": "医院",
+      "description": "Explain what you need with confidence.",
+      "x": 72,
+      "y": 86,
+      "icon": "cross",
+      "partner": "Receptionist"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "store-1",
+      "location": "store",
+      "title": "Buy your first item",
+      "subtitle": "Prices and payment",
+      "goal": "You can ask a price and pay in Chinese.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "你好，你想买什么？",
+            "py": "Nǐ hǎo, nǐ xiǎng mǎi shénme?",
+            "en": "Hello! What would you like to buy?",
+            "audio": "410465e3ac0c"
+          },
+          "options": [
+            {
+              "zh": "我想买一瓶水。",
+              "py": "Wǒ xiǎng mǎi yì píng shuǐ.",
+              "en": "I’d like a bottle of water.",
+              "audio": "ae652304f241",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我想坐公交车。",
+              "py": "Wǒ xiǎng zuò gōngjiāochē.",
+              "en": "I’d like to take a bus.",
+              "audio": "c35094a324e3",
+              "correct": false,
+              "feedback": "You are shopping. Ask for a bottle of water."
+            }
+          ],
+          "hint": "一瓶水 means a bottle of water.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "这瓶水五块钱。",
+            "py": "Zhè píng shuǐ wǔ kuài qián.",
+            "en": "This bottle of water costs five yuan.",
+            "audio": "7269a1d7c3ab"
+          },
+          "options": [
+            {
+              "zh": "可以用微信支付吗？",
+              "py": "Kěyǐ yòng Wēixìn zhīfù ma?",
+              "en": "Can I pay with WeChat Pay?",
+              "audio": "235b02ec0d8a",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "几点登机？",
+              "py": "Jǐ diǎn dēngjī?",
+              "en": "What time is boarding?",
+              "audio": "88032a5b9aa2",
+              "correct": false,
+              "feedback": "Ask about a payment method in the store."
+            }
+          ],
+          "hint": "可以…吗？ asks whether something is possible.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "可以，请在这里付款。",
+            "py": "Kěyǐ, qǐng zài zhèlǐ fùkuǎn.",
+            "en": "Yes, please pay here.",
+            "audio": "bfa070b8bfc8"
+          },
+          "options": [
+            {
+              "zh": "好的，谢谢。",
+              "py": "Hǎo de, xièxie.",
+              "en": "Okay, thank you.",
+              "audio": "aa269d326e94",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我要一个房间。",
+              "py": "Wǒ yào yí ge fángjiān.",
+              "en": "I’d like a room.",
+              "audio": "289b8b0feb87",
+              "correct": false,
+              "feedback": "Acknowledge the cashier’s instructions."
+            }
+          ],
+          "hint": "好的 is a natural way to say okay.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "store-2",
+      "location": "store",
+      "title": "Find what you need",
+      "subtitle": "Ask where things are",
+      "goal": "You can find an item and ask for a bag.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "请问，你在找什么？",
+            "py": "Qǐngwèn, nǐ zài zhǎo shénme?",
+            "en": "What are you looking for?",
+            "audio": "d74ec8d637f8"
+          },
+          "options": [
+            {
+              "zh": "请问，牛奶在哪里？",
+              "py": "Qǐngwèn, niúnǎi zài nǎlǐ?",
+              "en": "Excuse me, where is the milk?",
+              "audio": "bae02eaa801c",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "请问，登机口在哪里？",
+              "py": "Qǐngwèn, dēngjīkǒu zài nǎlǐ?",
+              "en": "Where is the boarding gate?",
+              "audio": "866779cd0971",
+              "correct": false,
+              "feedback": "You want milk. 牛奶 means milk."
+            }
+          ],
+          "hint": "在哪里？ means where is it?",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "牛奶在那边的冰箱里。",
+            "py": "Niúnǎi zài nàbiān de bīngxiāng lǐ.",
+            "en": "The milk is in the fridge over there.",
+            "audio": "36566d17f832"
+          },
+          "options": [
+            {
+              "zh": "找到了，谢谢。",
+              "py": "Zhǎodào le, xièxie.",
+              "en": "Found it, thank you.",
+              "audio": "9303480f6a05",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我没有预订。",
+              "py": "Wǒ méiyǒu yùdìng.",
+              "en": "I don’t have a reservation.",
+              "audio": "e7a0dec0d1b2",
+              "correct": false,
+              "feedback": "Acknowledge that you found the milk."
+            }
+          ],
+          "hint": "找到了 means found it.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "需要袋子吗？",
+            "py": "Xūyào dàizi ma?",
+            "en": "Do you need a bag?",
+            "audio": "1c532a18915a"
+          },
+          "options": [
+            {
+              "zh": "需要，一个就好。",
+              "py": "Xūyào, yí ge jiù hǎo.",
+              "en": "Yes, one is enough.",
+              "audio": "8f917fb23ba6",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "不需要，谢谢。",
+              "py": "Bù xūyào, xièxie.",
+              "en": "No, thank you.",
+              "audio": "695b8d6c8f1a",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我要去机场。",
+              "py": "Wǒ yào qù jīchǎng.",
+              "en": "I want to go to the airport.",
+              "audio": "49789fbf7f8c",
+              "correct": false,
+              "feedback": "Answer the question about a bag."
+            }
+          ],
+          "hint": "需要 means need.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "store-3",
+      "location": "store",
+      "title": "Choose another item",
+      "subtitle": "Sizes and availability",
+      "goal": "You can ask for another size and make a choice.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "你喜欢这件衣服吗？",
+            "py": "Nǐ xǐhuan zhè jiàn yīfu ma?",
+            "en": "Do you like this piece of clothing?",
+            "audio": "a12d9ea6c536"
+          },
+          "options": [
+            {
+              "zh": "有大一点的吗？",
+              "py": "Yǒu dà yìdiǎn de ma?",
+              "en": "Do you have a larger one?",
+              "audio": "77e8a014677a",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "有冰的吗？",
+              "py": "Yǒu bīng de ma?",
+              "en": "Do you have a cold one?",
+              "audio": "eb4bc274cbb5",
+              "correct": false,
+              "feedback": "For clothing size, ask for a larger one."
+            }
+          ],
+          "hint": "大一点 means a little bigger.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "有，这件是大号的。",
+            "py": "Yǒu, zhè jiàn shì dà hào de.",
+            "en": "Yes, this one is a large.",
+            "audio": "ea9efdf5e087"
+          },
+          "options": [
+            {
+              "zh": "我可以试一下吗？",
+              "py": "Wǒ kěyǐ shì yíxià ma?",
+              "en": "May I try it on?",
+              "audio": "b5e7399a37bb",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我可以登机吗？",
+              "py": "Wǒ kěyǐ dēngjī ma?",
+              "en": "May I board?",
+              "audio": "f51b712a09fa",
+              "correct": false,
+              "feedback": "Ask to try the clothing on."
+            }
+          ],
+          "hint": "试一下 means give it a try.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "当然可以。大小合适吗？",
+            "py": "Dāngrán kěyǐ. Dàxiǎo héshì ma?",
+            "en": "Of course. Does the size fit?",
+            "audio": "791c8145426f"
+          },
+          "options": [
+            {
+              "zh": "很合适，我要这件。",
+              "py": "Hěn héshì, wǒ yào zhè jiàn.",
+              "en": "It fits well. I’ll take this one.",
+              "audio": "6ff05027390f",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我嗓子疼。",
+              "py": "Wǒ sǎngzi téng.",
+              "en": "I have a sore throat.",
+              "audio": "4fd29c2a2f65",
+              "correct": false,
+              "feedback": "Tell the assistant whether the clothing fits."
+            }
+          ],
+          "hint": "合适 means suitable or a good fit.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "cafe-1",
+      "location": "cafe",
+      "title": "Order your first coffee",
+      "subtitle": "A coffee, just how you like it",
+      "goal": "You can order a coffee in Chinese.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "你好，想喝点什么？",
+            "py": "Nǐ hǎo, xiǎng hē diǎn shénme?",
+            "en": "Hello! What would you like to drink?",
+            "audio": "0e979e2c73a2"
+          },
+          "options": [
+            {
+              "zh": "我要一杯咖啡。",
+              "py": "Wǒ yào yì bēi kāfēi.",
+              "en": "I’d like a cup of coffee.",
+              "audio": "8b22ad1a515e",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我要一张车票。",
+              "py": "Wǒ yào yì zhāng chēpiào.",
+              "en": "I’d like a ticket.",
+              "audio": "c2a2e5d1a32d",
+              "correct": false,
+              "feedback": "You are at a cafe. Ask for a cup of coffee."
+            }
+          ],
+          "hint": "一杯咖啡 means one cup of coffee.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "你要热的还是冰的？",
+            "py": "Nǐ yào rè de háishi bīng de?",
+            "en": "Would you like it hot or iced?",
+            "audio": "5a75e1457415"
+          },
+          "options": [
+            {
+              "zh": "热的，谢谢。",
+              "py": "Rè de, xièxie.",
+              "en": "Hot, please.",
+              "audio": "977535b8839a",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "冰的，谢谢。",
+              "py": "Bīng de, xièxie.",
+              "en": "Iced, please.",
+              "audio": "d8a7dcec2777",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我去火车站。",
+              "py": "Wǒ qù huǒchēzhàn.",
+              "en": "I’m going to the train station.",
+              "audio": "718751a4e97d",
+              "correct": false,
+              "feedback": "The barista asks about temperature."
+            }
+          ],
+          "hint": "热 means hot. 冰 means iced.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "好的，要中杯还是大杯？",
+            "py": "Hǎo de, yào zhōng bēi háishi dà bēi?",
+            "en": "Would you like a medium or a large?",
+            "audio": "808bc66cd3ec"
+          },
+          "options": [
+            {
+              "zh": "中杯就好。",
+              "py": "Zhōng bēi jiù hǎo.",
+              "en": "A medium is fine.",
+              "audio": "553e83880497",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "大杯，谢谢。",
+              "py": "Dà bēi, xièxie.",
+              "en": "A large, please.",
+              "audio": "8f7e21802727",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我住三天。",
+              "py": "Wǒ zhù sān tiān.",
+              "en": "I’m staying for three days.",
+              "audio": "9f1c437ed6db",
+              "correct": false,
+              "feedback": "Choose a cup size."
+            }
+          ],
+          "hint": "中杯 means medium. 大杯 means large.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "cafe-2",
+      "location": "cafe",
+      "title": "Make it your own",
+      "subtitle": "Sugar, milk and preferences",
+      "goal": "You can explain how you like your drink.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "咖啡要加糖吗？",
+            "py": "Kāfēi yào jiā táng ma?",
+            "en": "Would you like sugar in your coffee?",
+            "audio": "672e3e3b8bd8"
+          },
+          "options": [
+            {
+              "zh": "不加糖，谢谢。",
+              "py": "Bù jiā táng, xièxie.",
+              "en": "No sugar, thank you.",
+              "audio": "0ec9cf8cfbc3",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "加一点糖。",
+              "py": "Jiā yìdiǎn táng.",
+              "en": "A little sugar, please.",
+              "audio": "d37cfda562f3",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "不坐这辆车。",
+              "py": "Bù zuò zhè liàng chē.",
+              "en": "I’m not taking this bus.",
+              "audio": "dfcc85038faa",
+              "correct": false,
+              "feedback": "The question is about sugar."
+            }
+          ],
+          "hint": "不加 means don’t add.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "需要加牛奶吗？",
+            "py": "Xūyào jiā niúnǎi ma?",
+            "en": "Would you like milk?",
+            "audio": "2cb544be3efa"
+          },
+          "options": [
+            {
+              "zh": "加一点牛奶，谢谢。",
+              "py": "Jiā yìdiǎn niúnǎi, xièxie.",
+              "en": "A little milk, please.",
+              "audio": "cbdd6a2442e9",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "不加牛奶，谢谢。",
+              "py": "Bù jiā niúnǎi, xièxie.",
+              "en": "No milk, thank you.",
+              "audio": "4277477501c7",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我要挂号。",
+              "py": "Wǒ yào guàhào.",
+              "en": "I’d like to register for a consultation.",
+              "audio": "8223fc4ce820",
+              "correct": false,
+              "feedback": "Answer the question about milk."
+            }
+          ],
+          "hint": "牛奶 means milk.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "还有其他需要吗？",
+            "py": "Hái yǒu qítā xūyào ma?",
+            "en": "Would you like anything else?",
+            "audio": "26fbcb1920d5"
+          },
+          "options": [
+            {
+              "zh": "没有了，谢谢。",
+              "py": "Méiyǒu le, xièxie.",
+              "en": "That’s all, thank you.",
+              "audio": "be82bd17ae2a",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "还没到站。",
+              "py": "Hái méi dào zhàn.",
+              "en": "We haven’t reached the stop.",
+              "audio": "484639147b7b",
+              "correct": false,
+              "feedback": "Finish your order politely."
+            }
+          ],
+          "hint": "没有了 is useful for saying that’s all.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "cafe-3",
+      "location": "cafe",
+      "title": "Take it to go",
+      "subtitle": "Snacks and takeaway",
+      "goal": "You can order a snack and ask for takeaway.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "想吃点什么？",
+            "py": "Xiǎng chī diǎn shénme?",
+            "en": "Would you like something to eat?",
+            "audio": "c2f08476d4a2"
+          },
+          "options": [
+            {
+              "zh": "我要一个面包。",
+              "py": "Wǒ yào yí ge miànbāo.",
+              "en": "I’d like a bread roll.",
+              "audio": "4ff677d4a262",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我要一间双人房。",
+              "py": "Wǒ yào yì jiān shuāngrénfáng.",
+              "en": "I’d like a double room.",
+              "audio": "9b0dc5300ff1",
+              "correct": false,
+              "feedback": "Ask for something to eat."
+            }
+          ],
+          "hint": "面包 means bread.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "在这里吃还是打包？",
+            "py": "Zài zhèlǐ chī háishi dǎbāo?",
+            "en": "For here or to go?",
+            "audio": "e5ee205f70a4"
+          },
+          "options": [
+            {
+              "zh": "打包，谢谢。",
+              "py": "Dǎbāo, xièxie.",
+              "en": "To go, please.",
+              "audio": "0090374dcda9",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "直走，谢谢。",
+              "py": "Zhí zǒu, xièxie.",
+              "en": "Straight ahead, thank you.",
+              "audio": "185e65262301",
+              "correct": false,
+              "feedback": "Tell the barista you want takeaway."
+            }
+          ],
+          "hint": "打包 means pack it to go.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "好的，一共二十五块。",
+            "py": "Hǎo de, yígòng èrshíwǔ kuài.",
+            "en": "Okay, that’s 25 yuan altogether.",
+            "audio": "f10e74481bfb"
+          },
+          "options": [
+            {
+              "zh": "可以扫码支付吗？",
+              "py": "Kěyǐ sǎomǎ zhīfù ma?",
+              "en": "Can I scan to pay?",
+              "audio": "29b5b14f3481",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "可以换房间吗？",
+              "py": "Kěyǐ huàn fángjiān ma?",
+              "en": "Can I change rooms?",
+              "audio": "0bbf421f5e46",
+              "correct": false,
+              "feedback": "Ask how to pay for your food."
+            }
+          ],
+          "hint": "扫码支付 means scan a code to pay.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "airport-1",
+      "location": "airport",
+      "title": "Find your boarding gate",
+      "subtitle": "Directions at the airport",
+      "goal": "You can ask for your boarding gate.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "你好，需要帮忙吗？",
+            "py": "Nǐ hǎo, xūyào bāngmáng ma?",
+            "en": "Hello, do you need help?",
+            "audio": "8eba50c46d56"
+          },
+          "options": [
+            {
+              "zh": "请问，B12登机口在哪里？",
+              "py": "Qǐngwèn, B shí’èr dēngjīkǒu zài nǎlǐ?",
+              "en": "Where is gate B12?",
+              "audio": "f827f4a94523",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "请问，牛奶在哪里？",
+              "py": "Qǐngwèn, niúnǎi zài nǎlǐ?",
+              "en": "Where is the milk?",
+              "audio": "bae02eaa801c",
+              "correct": false,
+              "feedback": "Ask about your boarding gate."
+            }
+          ],
+          "hint": "登机口 means boarding gate.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "往前走，然后左转。",
+            "py": "Wǎng qián zǒu, ránhòu zuǒ zhuǎn.",
+            "en": "Go straight, then turn left.",
+            "audio": "9e1dd48e4948"
+          },
+          "options": [
+            {
+              "zh": "先直走，再左转，对吗？",
+              "py": "Xiān zhí zǒu, zài zuǒ zhuǎn, duì ma?",
+              "en": "Straight first, then left, right?",
+              "audio": "fce6dfba71a4",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "先右转，再直走，对吗？",
+              "py": "Xiān yòu zhuǎn, zài zhí zǒu, duì ma?",
+              "en": "Right first, then straight, right?",
+              "audio": "993f38ba0992",
+              "correct": false,
+              "feedback": "左 means left. Repeat the directions you heard."
+            }
+          ],
+          "hint": "往前走 and 直走 both mean go straight.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "对，登机口就在那边。",
+            "py": "Duì, dēngjīkǒu jiù zài nàbiān.",
+            "en": "Yes, the gate is over there.",
+            "audio": "cf3a83969558"
+          },
+          "options": [
+            {
+              "zh": "明白了，谢谢你的帮助。",
+              "py": "Míngbai le, xièxie nǐ de bāngzhù.",
+              "en": "Got it. Thank you for your help.",
+              "audio": "26e7db0c2724",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我不加糖。",
+              "py": "Wǒ bù jiā táng.",
+              "en": "I don’t want sugar.",
+              "audio": "42fe04c0aa71",
+              "correct": false,
+              "feedback": "Thank the employee for the directions."
+            }
+          ],
+          "hint": "明白了 means understood.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "airport-2",
+      "location": "airport",
+      "title": "Check in your bag",
+      "subtitle": "Luggage and seats",
+      "goal": "You can discuss luggage and seat preferences.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "请出示您的护照。",
+            "py": "Qǐng chūshì nín de hùzhào.",
+            "en": "Please show your passport.",
+            "audio": "56ba770fafda"
+          },
+          "options": [
+            {
+              "zh": "这是我的护照。",
+              "py": "Zhè shì wǒ de hùzhào.",
+              "en": "Here is my passport.",
+              "audio": "4c26a55f5db7",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "这是我的咖啡。",
+              "py": "Zhè shì wǒ de kāfēi.",
+              "en": "Here is my coffee.",
+              "audio": "33e4c3c4e09c",
+              "correct": false,
+              "feedback": "Present the requested document in this practice conversation."
+            }
+          ],
+          "hint": "护照 means passport.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "有需要托运的行李吗？",
+            "py": "Yǒu xūyào tuōyùn de xíngli ma?",
+            "en": "Do you have any bags to check in?",
+            "audio": "29fdf93b5fdd"
+          },
+          "options": [
+            {
+              "zh": "有一个箱子。",
+              "py": "Yǒu yí ge xiāngzi.",
+              "en": "I have one suitcase.",
+              "audio": "6d084d09e60a",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "没有，只有随身行李。",
+              "py": "Méiyǒu, zhǐ yǒu suíshēn xíngli.",
+              "en": "No, just carry-on luggage.",
+              "audio": "6bf71a1824df",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "有两个面包。",
+              "py": "Yǒu liǎng ge miànbāo.",
+              "en": "I have two bread rolls.",
+              "audio": "27196898684d",
+              "correct": false,
+              "feedback": "Say how much luggage you have."
+            }
+          ],
+          "hint": "箱子 means suitcase.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "您想坐靠窗还是靠过道的座位？",
+            "py": "Nín xiǎng zuò kào chuāng háishi kào guòdào de zuòwèi?",
+            "en": "Would you prefer a window or an aisle seat?",
+            "audio": "f284a34a3633"
+          },
+          "options": [
+            {
+              "zh": "靠窗的，谢谢。",
+              "py": "Kào chuāng de, xièxie.",
+              "en": "A window seat, please.",
+              "audio": "dc4d3f5ecf35",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "靠过道的，谢谢。",
+              "py": "Kào guòdào de, xièxie.",
+              "en": "An aisle seat, please.",
+              "audio": "92d8820de46c",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "冰的，谢谢。",
+              "py": "Bīng de, xièxie.",
+              "en": "Iced, please.",
+              "audio": "d8a7dcec2777",
+              "correct": false,
+              "feedback": "The employee is asking about your seat."
+            }
+          ],
+          "hint": "靠窗 means by the window.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "airport-3",
+      "location": "airport",
+      "title": "Handle a gate change",
+      "subtitle": "Listen for updated information",
+      "goal": "You can confirm a new gate and boarding time.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "您的航班换登机口了。",
+            "py": "Nín de hángbān huàn dēngjīkǒu le.",
+            "en": "Your flight’s boarding gate has changed.",
+            "audio": "afeeb45b2d0c"
+          },
+          "options": [
+            {
+              "zh": "现在是哪个登机口？",
+              "py": "Xiànzài shì nǎ ge dēngjīkǒu?",
+              "en": "Which gate is it now?",
+              "audio": "28376c3ab384",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "现在是什么颜色？",
+              "py": "Xiànzài shì shénme yánsè?",
+              "en": "What colour is it now?",
+              "audio": "bc2c77af353e",
+              "correct": false,
+              "feedback": "Ask for the new gate."
+            }
+          ],
+          "hint": "哪个 means which one.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "现在在B18登机。",
+            "py": "Xiànzài zài B shíbā dēngjī.",
+            "en": "Boarding is now at B18.",
+            "audio": "bc8878aadf3d"
+          },
+          "options": [
+            {
+              "zh": "B18，明白了。几点登机？",
+              "py": "B shíbā, míngbai le. Jǐ diǎn dēngjī?",
+              "en": "B18, understood. What time is boarding?",
+              "audio": "c20e7fc99f30",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "B12，明白了。",
+              "py": "B shí’èr, míngbai le.",
+              "en": "B12, understood.",
+              "audio": "1e55fcb644d3",
+              "correct": false,
+              "feedback": "Confirm the updated gate, B18."
+            }
+          ],
+          "hint": "十八 is eighteen.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "下午三点开始登机。",
+            "py": "Xiàwǔ sān diǎn kāishǐ dēngjī.",
+            "en": "Boarding starts at 3 p.m.",
+            "audio": "932d793f4a4c"
+          },
+          "options": [
+            {
+              "zh": "好的，下午三点。谢谢。",
+              "py": "Hǎo de, xiàwǔ sān diǎn. Xièxie.",
+              "en": "Okay, 3 p.m. Thank you.",
+              "audio": "fdcd501e695e",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "好的，上午三点。",
+              "py": "Hǎo de, shàngwǔ sān diǎn.",
+              "en": "Okay, 3 a.m.",
+              "audio": "f9457129707a",
+              "correct": false,
+              "feedback": "下午 means afternoon."
+            }
+          ],
+          "hint": "下午三点 is three in the afternoon.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "hotel-1",
+      "location": "hotel",
+      "title": "Check in",
+      "subtitle": "Your reservation and room",
+      "goal": "You can check in with a reservation.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "欢迎光临，您有预订吗？",
+            "py": "Huānyíng guānglín, nín yǒu yùdìng ma?",
+            "en": "Welcome! Do you have a reservation?",
+            "audio": "10696fe4e137"
+          },
+          "options": [
+            {
+              "zh": "有，我预订了一个房间。",
+              "py": "Yǒu, wǒ yùdìng le yí ge fángjiān.",
+              "en": "Yes, I booked a room.",
+              "audio": "50938e7bb8ac",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "有，我要一杯咖啡。",
+              "py": "Yǒu, wǒ yào yì bēi kāfēi.",
+              "en": "Yes, I’d like a coffee.",
+              "audio": "44eb415e3115",
+              "correct": false,
+              "feedback": "Tell the receptionist about your reservation."
+            }
+          ],
+          "hint": "预订 means reservation.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "请问，您贵姓？",
+            "py": "Qǐngwèn, nín guì xìng?",
+            "en": "May I have your last name?",
+            "audio": "08a8239ac2bc"
+          },
+          "options": [
+            {
+              "zh": "我姓李。",
+              "py": "Wǒ xìng Lǐ.",
+              "en": "My last name is Li.",
+              "audio": "b04e9ac5c104",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我住三天。",
+              "py": "Wǒ zhù sān tiān.",
+              "en": "I’m staying three days.",
+              "audio": "9f1c437ed6db",
+              "correct": false,
+              "feedback": "Give the sample surname, Li."
+            }
+          ],
+          "hint": "我姓… means my last name is…",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "李先生，您的房间是305。",
+            "py": "Lǐ xiānsheng, nín de fángjiān shì sān líng wǔ.",
+            "en": "Mr Li, your room is 305.",
+            "audio": "e4a24d434a9a"
+          },
+          "options": [
+            {
+              "zh": "305，谢谢。",
+              "py": "Sān líng wǔ, xièxie.",
+              "en": "305, thank you.",
+              "audio": "538431b653ec",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "350，谢谢。",
+              "py": "Sān wǔ líng, xièxie.",
+              "en": "350, thank you.",
+              "audio": "ecb1fb773013",
+              "correct": false,
+              "feedback": "Repeat room 305. 零 means zero."
+            }
+          ],
+          "hint": "Room numbers are usually read digit by digit.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "hotel-2",
+      "location": "hotel",
+      "title": "Ask about your stay",
+      "subtitle": "Breakfast and checkout",
+      "goal": "You can ask about breakfast and checkout.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "您好，有什么可以帮您？",
+            "py": "Nín hǎo, yǒu shénme kěyǐ bāng nín?",
+            "en": "Hello, how can I help?",
+            "audio": "6168e3d39740"
+          },
+          "options": [
+            {
+              "zh": "早餐几点开始？",
+              "py": "Zǎocān jǐ diǎn kāishǐ?",
+              "en": "What time does breakfast start?",
+              "audio": "1d4caff0aa06",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "这辆车到哪儿？",
+              "py": "Zhè liàng chē dào nǎr?",
+              "en": "Where does this bus go?",
+              "audio": "725b7830c43d",
+              "correct": false,
+              "feedback": "Ask about breakfast."
+            }
+          ],
+          "hint": "早餐 means breakfast.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "早餐早上七点开始。",
+            "py": "Zǎocān zǎoshang qī diǎn kāishǐ.",
+            "en": "Breakfast starts at 7 a.m.",
+            "audio": "e65e3147486d"
+          },
+          "options": [
+            {
+              "zh": "餐厅在哪里？",
+              "py": "Cāntīng zài nǎlǐ?",
+              "en": "Where is the restaurant?",
+              "audio": "b747e8df4c17",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "登机口在哪里？",
+              "py": "Dēngjīkǒu zài nǎlǐ?",
+              "en": "Where is the boarding gate?",
+              "audio": "bff0c777280a",
+              "correct": false,
+              "feedback": "Ask where to eat breakfast."
+            }
+          ],
+          "hint": "餐厅 means restaurant.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "餐厅在一楼。还有其他问题吗？",
+            "py": "Cāntīng zài yì lóu. Hái yǒu qítā wèntí ma?",
+            "en": "The restaurant is on the first floor. Any other questions?",
+            "audio": "2354317e2ca7"
+          },
+          "options": [
+            {
+              "zh": "请问，几点退房？",
+              "py": "Qǐngwèn, jǐ diǎn tuìfáng?",
+              "en": "What time is checkout?",
+              "audio": "9b4990a1ffd4",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "请问，多少钱一杯？",
+              "py": "Qǐngwèn, duōshao qián yì bēi?",
+              "en": "How much is one cup?",
+              "audio": "eea745609fcc",
+              "correct": false,
+              "feedback": "Ask about checkout time."
+            }
+          ],
+          "hint": "退房 means check out.",
+          "next": "3"
+        },
+        "3": {
+          "prompt": {
+            "zh": "中午十二点前退房。",
+            "py": "Zhōngwǔ shí’èr diǎn qián tuìfáng.",
+            "en": "Checkout is before noon.",
+            "audio": "c4790c74db84"
+          },
+          "options": [
+            {
+              "zh": "好的，我会按时退房。",
+              "py": "Hǎo de, wǒ huì ànshí tuìfáng.",
+              "en": "Okay, I’ll check out on time.",
+              "audio": "9e4e130c947e",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "好的，我要加糖。",
+              "py": "Hǎo de, wǒ yào jiā táng.",
+              "en": "Okay, I’d like sugar.",
+              "audio": "ad06bc7fcb21",
+              "correct": false,
+              "feedback": "Acknowledge the checkout time."
+            }
+          ],
+          "hint": "按时 means on time.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 4
+    },
+    {
+      "id": "hotel-3",
+      "location": "hotel",
+      "title": "Ask for help",
+      "subtitle": "A problem in your room",
+      "goal": "You can explain a room problem and ask for help.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "前台，您好。",
+            "py": "Qiántái, nín hǎo.",
+            "en": "Hello, reception.",
+            "audio": "8adc4fb5c1d8"
+          },
+          "options": [
+            {
+              "zh": "你好，我房间的空调不工作。",
+              "py": "Nǐ hǎo, wǒ fángjiān de kōngtiáo bù gōngzuò.",
+              "en": "The air conditioning in my room isn’t working.",
+              "audio": "5a6864c35a28",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "你好，这杯咖啡太热了。",
+              "py": "Nǐ hǎo, zhè bēi kāfēi tài rè le.",
+              "en": "This coffee is too hot.",
+              "audio": "6100e5c273a0",
+              "correct": false,
+              "feedback": "Explain the room’s air conditioning problem."
+            }
+          ],
+          "hint": "空调 means air conditioning.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "请问您的房间号是多少？",
+            "py": "Qǐngwèn nín de fángjiān hào shì duōshao?",
+            "en": "What is your room number?",
+            "audio": "0ef71d7a2edb"
+          },
+          "options": [
+            {
+              "zh": "我的房间是305。",
+              "py": "Wǒ de fángjiān shì sān líng wǔ.",
+              "en": "My room is 305.",
+              "audio": "cbf9267ac55d",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我的航班是三点。",
+              "py": "Wǒ de hángbān shì sān diǎn.",
+              "en": "My flight is at three.",
+              "audio": "6813085164e4",
+              "correct": false,
+              "feedback": "Give the practice room number."
+            }
+          ],
+          "hint": "房间号 means room number.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "我们马上安排人来看看。",
+            "py": "Wǒmen mǎshàng ānpái rén lái kànkan.",
+            "en": "We’ll arrange for someone to take a look right away.",
+            "audio": "5adddb6af7df"
+          },
+          "options": [
+            {
+              "zh": "谢谢，我在房间等。",
+              "py": "Xièxie, wǒ zài fángjiān děng.",
+              "en": "Thank you. I’ll wait in the room.",
+              "audio": "3ceae05ddb6e",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "谢谢，我要一瓶水。",
+              "py": "Xièxie, wǒ yào yì píng shuǐ.",
+              "en": "Thank you. I’d like some water.",
+              "audio": "91c9c77f3fe9",
+              "correct": false,
+              "feedback": "Acknowledge the offer of help."
+            }
+          ],
+          "hint": "等 means wait.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "transport-1",
+      "location": "transport",
+      "title": "Find the right bus",
+      "subtitle": "Get to the train station",
+      "goal": "You can ask which bus to take.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "你好，你要去哪里？",
+            "py": "Nǐ hǎo, nǐ yào qù nǎlǐ?",
+            "en": "Hello, where are you going?",
+            "audio": "ad5561cb7f1c"
+          },
+          "options": [
+            {
+              "zh": "这辆车到火车站吗？",
+              "py": "Zhè liàng chē dào huǒchēzhàn ma?",
+              "en": "Does this bus go to the train station?",
+              "audio": "5c31401871a9",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "这杯咖啡多少钱？",
+              "py": "Zhè bēi kāfēi duōshao qián?",
+              "en": "How much is this coffee?",
+              "audio": "01337e30d37d",
+              "correct": false,
+              "feedback": "Ask whether the bus serves the train station."
+            }
+          ],
+          "hint": "火车站 means train station.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "不到，你需要坐24路。",
+            "py": "Bú dào, nǐ xūyào zuò èrshísì lù.",
+            "en": "No, you need bus 24.",
+            "audio": "85c2b903cc2a"
+          },
+          "options": [
+            {
+              "zh": "24路在哪里坐？",
+              "py": "Èrshísì lù zài nǎlǐ zuò?",
+              "en": "Where can I take bus 24?",
+              "audio": "458d80c35a45",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "16路在哪里坐？",
+              "py": "Shíliù lù zài nǎlǐ zuò?",
+              "en": "Where can I take bus 16?",
+              "audio": "1f6aba91f48d",
+              "correct": false,
+              "feedback": "The driver recommended bus 24."
+            }
+          ],
+          "hint": "路 identifies a bus route.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "在马路对面的车站。",
+            "py": "Zài mǎlù duìmiàn de chēzhàn.",
+            "en": "At the stop across the road.",
+            "audio": "c3438fa83ba3"
+          },
+          "options": [
+            {
+              "zh": "明白了，在对面。谢谢。",
+              "py": "Míngbai le, zài duìmiàn. Xièxie.",
+              "en": "Got it, across the road. Thank you.",
+              "audio": "51bf3be2893b",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "明白了，在三楼。",
+              "py": "Míngbai le, zài sān lóu.",
+              "en": "Got it, on the third floor.",
+              "audio": "b70951be6b0a",
+              "correct": false,
+              "feedback": "Repeat the location of the stop."
+            }
+          ],
+          "hint": "对面 means opposite or across from.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "transport-2",
+      "location": "transport",
+      "title": "Take a taxi",
+      "subtitle": "Destination and fare",
+      "goal": "You can give a taxi driver a destination.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "您好，去哪里？",
+            "py": "Nín hǎo, qù nǎlǐ?",
+            "en": "Hello, where to?",
+            "audio": "0a7ac8de86b5"
+          },
+          "options": [
+            {
+              "zh": "请带我去这个酒店。",
+              "py": "Qǐng dài wǒ qù zhè ge jiǔdiàn.",
+              "en": "Please take me to this hotel.",
+              "audio": "9c0bfc91011e",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "请给我一个袋子。",
+              "py": "Qǐng gěi wǒ yí ge dàizi.",
+              "en": "Please give me a bag.",
+              "audio": "cb6ac8d2ee46",
+              "correct": false,
+              "feedback": "Tell the driver your destination."
+            }
+          ],
+          "hint": "带我去 means take me to.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "好的，现在出发。",
+            "py": "Hǎo de, xiànzài chūfā.",
+            "en": "Okay, let’s go.",
+            "audio": "e443da52bd83"
+          },
+          "options": [
+            {
+              "zh": "大概需要多长时间？",
+              "py": "Dàgài xūyào duō cháng shíjiān?",
+              "en": "About how long will it take?",
+              "audio": "41864c7ea811",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "早餐在哪里？",
+              "py": "Zǎocān zài nǎlǐ?",
+              "en": "Where is breakfast?",
+              "audio": "30610c2e31e0",
+              "correct": false,
+              "feedback": "Ask about the journey time."
+            }
+          ],
+          "hint": "多长时间 asks how long.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "大概二十分钟。",
+            "py": "Dàgài èrshí fēnzhōng.",
+            "en": "About twenty minutes.",
+            "audio": "b4a5103ef158"
+          },
+          "options": [
+            {
+              "zh": "好的，谢谢。到了请告诉我。",
+              "py": "Hǎo de, xièxie. Dào le qǐng gàosu wǒ.",
+              "en": "Okay, thank you. Please tell me when we arrive.",
+              "audio": "155eba73a818",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "好的，请给我加牛奶。",
+              "py": "Hǎo de, qǐng gěi wǒ jiā niúnǎi.",
+              "en": "Okay, please add milk.",
+              "audio": "07aad22172a2",
+              "correct": false,
+              "feedback": "Respond to the driver’s journey estimate."
+            }
+          ],
+          "hint": "到了 means have arrived.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "transport-3",
+      "location": "transport",
+      "title": "Get off at your stop",
+      "subtitle": "Stops and directions",
+      "goal": "You can confirm when to get off the bus.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "你在哪站下车？",
+            "py": "Nǐ zài nǎ zhàn xià chē?",
+            "en": "Which stop are you getting off at?",
+            "audio": "2f9f620490d7"
+          },
+          "options": [
+            {
+              "zh": "我要在人民广场下车。",
+              "py": "Wǒ yào zài Rénmín Guǎngchǎng xià chē.",
+              "en": "I want to get off at People’s Square.",
+              "audio": "6f795b43cad6",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我要在这里买面包。",
+              "py": "Wǒ yào zài zhèlǐ mǎi miànbāo.",
+              "en": "I want to buy bread here.",
+              "audio": "c577f004960c",
+              "correct": false,
+              "feedback": "Name your stop, People’s Square."
+            }
+          ],
+          "hint": "下车 means get off.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "还有两站就到了。",
+            "py": "Hái yǒu liǎng zhàn jiù dào le.",
+            "en": "It’s two stops away.",
+            "audio": "9d879722f1f9"
+          },
+          "options": [
+            {
+              "zh": "好的，还有两站。",
+              "py": "Hǎo de, hái yǒu liǎng zhàn.",
+              "en": "Okay, two more stops.",
+              "audio": "a6cb7b710f62",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "好的，下一站下。",
+              "py": "Hǎo de, xià yí zhàn xià.",
+              "en": "Okay, I’ll get off at the next stop.",
+              "audio": "e84fc6c34600",
+              "correct": false,
+              "feedback": "There are two stops remaining."
+            }
+          ],
+          "hint": "两站 means two stops.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "人民广场到了。",
+            "py": "Rénmín Guǎngchǎng dào le.",
+            "en": "We’ve arrived at People’s Square.",
+            "audio": "f36a59979e49"
+          },
+          "options": [
+            {
+              "zh": "谢谢，我在这里下车。",
+              "py": "Xièxie, wǒ zài zhèlǐ xià chē.",
+              "en": "Thank you. I’ll get off here.",
+              "audio": "ed873b34f1a1",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "谢谢，我还要坐两站。",
+              "py": "Xièxie, wǒ hái yào zuò liǎng zhàn.",
+              "en": "Thank you. I need two more stops.",
+              "audio": "365b60a5e63a",
+              "correct": false,
+              "feedback": "Your stop has arrived."
+            }
+          ],
+          "hint": "在这里 means here.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "hospital-1",
+      "location": "hospital",
+      "title": "Explain your visit",
+      "subtitle": "Symptoms at reception",
+      "goal": "You can describe a symptom at reception.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "您好，哪里不舒服？",
+            "py": "Nín hǎo, nǎlǐ bù shūfu?",
+            "en": "Hello, what’s bothering you?",
+            "audio": "7f966ad4b6e9"
+          },
+          "options": [
+            {
+              "zh": "我嗓子疼。",
+              "py": "Wǒ sǎngzi téng.",
+              "en": "I have a sore throat.",
+              "audio": "4fd29c2a2f65",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我想买咖啡。",
+              "py": "Wǒ xiǎng mǎi kāfēi.",
+              "en": "I’d like to buy coffee.",
+              "audio": "4187ebc13b54",
+              "correct": false,
+              "feedback": "Tell the receptionist about a sore throat."
+            }
+          ],
+          "hint": "嗓子 means throat. 疼 means hurt.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "从什么时候开始的？",
+            "py": "Cóng shénme shíhou kāishǐ de?",
+            "en": "When did it start?",
+            "audio": "b4c982f84f77"
+          },
+          "options": [
+            {
+              "zh": "两天前开始的。",
+              "py": "Liǎng tiān qián kāishǐ de.",
+              "en": "It started two days ago.",
+              "audio": "000bab41baaf",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "在二楼。",
+              "py": "Zài èr lóu.",
+              "en": "On the second floor.",
+              "audio": "7005f1804776",
+              "correct": false,
+              "feedback": "Answer with a time, two days ago."
+            }
+          ],
+          "hint": "两天前 means two days ago.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "请先去203诊室。",
+            "py": "Qǐng xiān qù èr líng sān zhěnshì.",
+            "en": "Please go to consultation room 203 first.",
+            "audio": "b6069b759d1c"
+          },
+          "options": [
+            {
+              "zh": "203诊室，对吗？",
+              "py": "Èr líng sān zhěnshì, duì ma?",
+              "en": "Room 203, right?",
+              "audio": "c10253ee80cc",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "230诊室，对吗？",
+              "py": "Èr sān líng zhěnshì, duì ma?",
+              "en": "Room 230, right?",
+              "audio": "b96f30978786",
+              "correct": false,
+              "feedback": "Confirm room 203."
+            }
+          ],
+          "hint": "诊室 means consultation room.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "hospital-2",
+      "location": "hospital",
+      "title": "Register for a visit",
+      "subtitle": "Appointments and registration",
+      "goal": "You can ask to register for a consultation.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "您好，需要什么帮助？",
+            "py": "Nín hǎo, xūyào shénme bāngzhù?",
+            "en": "Hello, how can I help?",
+            "audio": "b9afcad6655b"
+          },
+          "options": [
+            {
+              "zh": "我想挂号。",
+              "py": "Wǒ xiǎng guàhào.",
+              "en": "I’d like to register for a consultation.",
+              "audio": "e9cc72e6f762",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "我想退房。",
+              "py": "Wǒ xiǎng tuìfáng.",
+              "en": "I’d like to check out.",
+              "audio": "514911695116",
+              "correct": false,
+              "feedback": "Ask to register at the hospital."
+            }
+          ],
+          "hint": "挂号 means register for a medical consultation.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "您有预约吗？",
+            "py": "Nín yǒu yùyuē ma?",
+            "en": "Do you have an appointment?",
+            "audio": "e2ec212d9256"
+          },
+          "options": [
+            {
+              "zh": "没有，可以现场挂号吗？",
+              "py": "Méiyǒu, kěyǐ xiànchǎng guàhào ma?",
+              "en": "No. Can I register here?",
+              "audio": "f97de737f138",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "没有，可以换大杯吗？",
+              "py": "Méiyǒu, kěyǐ huàn dà bēi ma?",
+              "en": "No. Can I change to a large cup?",
+              "audio": "84832078dedd",
+              "correct": false,
+              "feedback": "Ask about registering without an appointment."
+            }
+          ],
+          "hint": "预约 means appointment.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "可以，请先填写这张表。",
+            "py": "Kěyǐ, qǐng xiān tiánxiě zhè zhāng biǎo.",
+            "en": "Yes. Please fill in this form first.",
+            "audio": "83ebcda914c2"
+          },
+          "options": [
+            {
+              "zh": "好的，请问在哪里等？",
+              "py": "Hǎo de, qǐngwèn zài nǎlǐ děng?",
+              "en": "Okay. Where should I wait?",
+              "audio": "5e4ecd100329",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "好的，请问登机口在哪里？",
+              "py": "Hǎo de, qǐngwèn dēngjīkǒu zài nǎlǐ?",
+              "en": "Okay. Where is the boarding gate?",
+              "audio": "74730dbc6299",
+              "correct": false,
+              "feedback": "Ask where to wait after registration."
+            }
+          ],
+          "hint": "在哪里等 means where to wait.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    },
+    {
+      "id": "hospital-3",
+      "location": "hospital",
+      "title": "Ask for clarification",
+      "subtitle": "Speak slowly and repeat",
+      "goal": "You can ask someone to repeat or speak more slowly.",
+      "nodes": {
+        "0": {
+          "prompt": {
+            "zh": "请到二楼的候诊区等候。",
+            "py": "Qǐng dào èr lóu de hòuzhěnqū děnghòu.",
+            "en": "Please wait in the waiting area on the second floor.",
+            "audio": "5019aa15bbee"
+          },
+          "options": [
+            {
+              "zh": "对不起，请再说一遍。",
+              "py": "Duìbuqǐ, qǐng zài shuō yí biàn.",
+              "en": "Sorry, please say that again.",
+              "audio": "b2102e091dc8",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "对不起，请加一点糖。",
+              "py": "Duìbuqǐ, qǐng jiā yìdiǎn táng.",
+              "en": "Sorry, please add some sugar.",
+              "audio": "79cbe0bdc650",
+              "correct": false,
+              "feedback": "Ask to hear the directions again."
+            }
+          ],
+          "hint": "再说一遍 means say it one more time.",
+          "next": "1"
+        },
+        "1": {
+          "prompt": {
+            "zh": "请到二楼等候。",
+            "py": "Qǐng dào èr lóu děnghòu.",
+            "en": "Please wait on the second floor.",
+            "audio": "5da658b051eb"
+          },
+          "options": [
+            {
+              "zh": "可以说慢一点吗？",
+              "py": "Kěyǐ shuō màn yìdiǎn ma?",
+              "en": "Could you speak a little more slowly?",
+              "audio": "fc422b2d3ea4",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "可以打包吗？",
+              "py": "Kěyǐ dǎbāo ma?",
+              "en": "Can I get it to go?",
+              "audio": "c0baece49c89",
+              "correct": false,
+              "feedback": "Ask the receptionist to speak more slowly."
+            }
+          ],
+          "hint": "慢一点 means a little more slowly.",
+          "next": "2"
+        },
+        "2": {
+          "prompt": {
+            "zh": "当然可以。二楼，等候区。",
+            "py": "Dāngrán kěyǐ. Èr lóu, děnghòuqū.",
+            "en": "Of course. Second floor, waiting area.",
+            "audio": "6fdbe8e6aacd"
+          },
+          "options": [
+            {
+              "zh": "明白了，谢谢。",
+              "py": "Míngbai le, xièxie.",
+              "en": "I understand, thank you.",
+              "audio": "d7ab7eb25458",
+              "correct": true,
+              "feedback": ""
+            },
+            {
+              "zh": "明白了，一楼。",
+              "py": "Míngbai le, yì lóu.",
+              "en": "I understand, first floor.",
+              "audio": "f7ac69d3601c",
+              "correct": false,
+              "feedback": "The waiting area is on the second floor."
+            }
+          ],
+          "hint": "二楼 is the second floor.",
+          "next": "done"
+        }
+      },
+      "start": "0",
+      "length": 3
+    }
+  ]
+};
+; return module.exports; })();
+const gameController = (()=>{ const module={exports:{}}; const require=()=>gameContent; const content = require('./content');
+const KEY = 'xiaopengyou.progress.v1';
+const DAY = 86400000;
+const phraseIndex = {};
+const audioPhrases = {};
+content.lessons.forEach(lesson => Object.keys(lesson.nodes).forEach(id => {
+  const node = lesson.nodes[id];
+  [node.prompt].concat(node.options).forEach(phrase => {
+    audioPhrases[phrase.audio] = phrase;
+  });
+  [node.prompt].concat(node.options.filter(option => option.correct)).forEach(phrase => {
+    const previous = phraseIndex[phrase.audio];
+    const locations = previous ? previous.locations.slice() : [];
+    if (!locations.includes(lesson.location)) locations.push(lesson.location);
+    phraseIndex[phrase.audio] = Object.assign({}, phrase, { location: lesson.location, locations });
+  });
+}));
+
+function freshState() {
+  return {
+    version: 1, completed: {}, saved: {}, session: null,
+    settings: { pinyin: true, sound: true, slow: false }
+  };
+}
+
+function restore(value) {
+  const state = freshState();
+  if (!value || value.version !== 1) return state;
+  Object.keys(value.completed || {}).forEach(id => {
+    const completed = value.completed[id];
+    if (content.lessons.some(lesson => lesson.id === id) && completed &&
+        Number.isFinite(completed.date) && Number.isFinite(completed.bestMistakes)) {
+      state.completed[id] = completed;
+    }
+  });
+  Object.keys(value.saved || {}).forEach(id => {
+    const saved = value.saved[id];
+    if (phraseIndex[id] && saved && Number.isFinite(saved.due) && Number.isInteger(saved.level)) {
+      state.saved[id] = { due: saved.due, level: Math.min(4, Math.max(0, saved.level)) };
+    }
+  });
+  Object.keys(state.settings).forEach(key => {
+    if (value.settings && typeof value.settings[key] === 'boolean') state.settings[key] = value.settings[key];
+  });
+  const session = value.session;
+  const lesson = session && content.lessons.find(item => item.id === session.lessonId);
+  if (lesson && lesson.nodes[session.nodeId] && Array.isArray(session.phrases)) {
+    state.session = {
+      lessonId: lesson.id, nodeId: session.nodeId,
+      phrases: session.phrases.filter(id => phraseIndex[id]),
+      mistakes: Math.max(0, Number(session.mistakes) || 0)
+    };
+  }
+  return state;
+}
+
+function createPage() {
+  return {
+    data: {},
+    onLoad() {
+      let stored;
+      try { stored = wx.getStorageSync(KEY); } catch (error) { /* Start with an in-memory profile. */ }
+      this.profile = restore(stored);
+      this.view = 'map';
+      this.locationId = 'cafe';
+      this.filter = 'all';
+      this.query = '';
+      this.selection = -1;
+      this.feedback = '';
+      this.hint = false;
+      this.dialogueTranslation = false;
+      this.translations = {};
+      this.reviewQueue = [];
+      this.reviewCount = 0;
+      this.reviewTotal = 0;
+      this.revealed = false;
+      this.refresh();
+    },
+    onHide() { this.stopAudio(); this.persist(); },
+    onUnload() { this.stopAudio(); if (this.audio) this.audio.destroy(); },
+    persist() {
+      try {
+        wx.setStorageSync(KEY, this.profile);
+        this.storageWarning = '';
+      } catch (error) {
+        this.storageWarning = 'Progress could not be saved. Please free some device storage.';
+      }
+    },
+    stopAudio() { if (this.audio) this.audio.stop(); },
+    refresh() {
+      const location = content.locations.find(item => item.id === this.locationId);
+      const locations = content.locations.map(item => Object.assign({}, item, {
+        done: content.lessons.filter(lesson => lesson.location === item.id && this.profile.completed[lesson.id]).length,
+        selected: item.id === this.locationId
+      }));
+      const lessons = content.lessons.filter(item => item.location === this.locationId).map((item, index) => Object.assign({}, item, {
+        number: index + 1, done: !!this.profile.completed[item.id],
+        resume: !!this.profile.session && this.profile.session.lessonId === item.id
+      }));
+      const activeLesson = this.profile.session && content.lessons.find(item => item.id === this.profile.session.lessonId);
+      let node = activeLesson && activeLesson.nodes[this.profile.session.nodeId];
+      if (node) {
+        const rotation = (Number(this.profile.session.nodeId) + activeLesson.id.charCodeAt(0)) % node.options.length;
+        node = Object.assign({}, node, { options: node.options.slice(rotation).concat(node.options.slice(0, rotation)) });
+      }
+      const settings = this.profile.settings;
+      const search = this.query.toLowerCase().trim();
+      const words = Object.keys(this.profile.saved).map(id => Object.assign({}, phraseIndex[id], this.profile.saved[id], {
+        dueNow: this.profile.saved[id].due <= Date.now(),
+        showTranslation: !!this.translations[id],
+        locationName: content.locations.filter(item => phraseIndex[id].locations.includes(item.id)).map(item => item.name).join(' · ')
+      })).filter(word => (this.filter === 'all' || word.locations.includes(this.filter)) &&
+        (!search || (word.zh + ' ' + word.py + ' ' + word.en).toLowerCase().includes(search)));
+      const due = Object.keys(this.profile.saved).filter(id => this.profile.saved[id].due <= Date.now()).length;
+      const result = this.result;
+      const resultPhrases = result ? result.phrases.map(id => Object.assign({}, phraseIndex[id], {
+        saved: !!this.profile.saved[id], showTranslation: !!this.translations[id]
+      })) : [];
+      const nextLesson = result && content.lessons.find(item => item.location === result.location && !this.profile.completed[item.id]);
+      const reviewPhrase = this.reviewQueue.length ? phraseIndex[this.reviewQueue[0]] : null;
+      this.setData({
+        view: this.view, locations,
+        location: Object.assign({}, location, { done: locations.find(item => item.id === location.id).done }),
+        lessons, settings,
+        scene: '/assets/' + this.locationId + '.jpg',
+        mapScene: '/assets/city.jpg',
+        completed: Object.keys(this.profile.completed).length,
+        stamps: locations.filter(item => item.done === 3).length,
+        savedCount: Object.keys(this.profile.saved).length,
+        due, words, query: this.query, filter: this.filter,
+        resumeTitle: activeLesson ? activeLesson.title : '',
+        activeLesson: activeLesson || null, node: node || null,
+        selection: this.selection, feedback: this.feedback, hint: this.hint,
+        dialogueTranslation: this.dialogueTranslation,
+        promptSaved: !!node && !!this.profile.saved[node.prompt.audio],
+        stepNumber: activeLesson ? Number(this.profile.session.nodeId) + 1 : 0,
+        progress: activeLesson ? Math.round((Number(this.profile.session.nodeId) + 1) / activeLesson.length * 100) : 0,
+        result: result || null, resultPhrases,
+        nextLessonId: nextLesson ? nextLesson.id : '',
+        allResultSaved: resultPhrases.length > 0 && resultPhrases.every(phrase => phrase.saved),
+        reviewPhrase, reviewCount: this.reviewCount, reviewTotal: this.reviewTotal,
+        revealed: this.revealed, storageWarning: this.storageWarning || ''
+      });
+    },
+    act(event) {
+      const data = event.currentTarget.dataset;
+      const action = data.action;
+      const previousView = this.view;
+      this.stopAudio();
+      if (action === 'tab') {
+        this.view = data.view;
+      } else if (action === 'selectLocation' || action === 'openLocation') {
+        this.locationId = data.id;
+        if (action === 'openLocation') this.view = 'location';
+      } else if (action === 'backMap') {
+        this.view = 'map';
+      } else if (action === 'backLocation' || action === 'exitLesson') {
+        this.view = 'location';
+        this.persist();
+      } else if (action === 'startLesson') {
+        const lesson = content.lessons.find(item => item.id === data.id);
+        if (!lesson) return;
+        if (!this.profile.session || this.profile.session.lessonId !== lesson.id || data.restart) {
+          this.profile.session = { lessonId: lesson.id, nodeId: lesson.start, phrases: [], mistakes: 0 };
+        }
+        this.locationId = lesson.location;
+        this.view = 'dialogue';
+        this.selection = -1;
+        this.feedback = '';
+        this.hint = false;
+        this.dialogueTranslation = false;
+        this.persist();
+      } else if (action === 'resume') {
+        const session = this.profile.session;
+        if (!session) return;
+        this.locationId = content.lessons.find(item => item.id === session.lessonId).location;
+        this.view = 'dialogue';
+        this.selection = -1;
+        this.feedback = '';
+        this.dialogueTranslation = false;
+      } else if (action === 'choose') {
+        this.selection = Number(data.index);
+        this.feedback = '';
+      } else if (action === 'confirm') {
+        return this.confirmAnswer();
+      } else if (action === 'hint') {
+        this.hint = !this.hint;
+      } else if (action === 'translateDialogue') {
+        this.dialogueTranslation = !this.dialogueTranslation;
+      } else if (action === 'translatePhrase' && phraseIndex[data.id]) {
+        this.translations[data.id] = !this.translations[data.id];
+      } else if (action === 'audio') {
+        return this.playAudio(data.id);
+      } else if (action === 'savePhrase') {
+        this.savePhrase(data.id);
+        this.persist();
+      } else if (action === 'saveAll' && this.result) {
+        this.result.phrases.forEach(id => this.savePhrase(id));
+        this.persist();
+      } else if (action === 'filter') {
+        this.filter = data.id;
+      } else if (action === 'review') {
+        this.reviewQueue = Object.keys(this.profile.saved).filter(id => this.profile.saved[id].due <= Date.now());
+        this.reviewTotal = this.reviewQueue.length;
+        this.reviewCount = 0;
+        this.revealed = false;
+        this.view = 'review';
+      } else if (action === 'reveal') {
+        this.revealed = true;
+      } else if (action === 'rate' && this.revealed && this.reviewQueue.length) {
+        const id = this.reviewQueue.shift();
+        const saved = this.profile.saved[id];
+        if (data.remember === 'yes') {
+          saved.level = Math.min(4, saved.level + 1);
+          saved.due = Date.now() + [1, 1, 3, 7, 14][saved.level] * DAY;
+        } else {
+          saved.level = 0;
+          saved.due = Date.now() + 10 * 60000;
+        }
+        this.reviewCount += 1;
+        this.revealed = false;
+        this.persist();
+      }
+      if (previousView !== this.view) this.translations = {};
+      this.refresh();
+    },
+    confirmAnswer() {
+      if (this.feedback) {
+        this.selection = -1;
+        this.feedback = '';
+        this.refresh();
+        return;
+      }
+      const session = this.profile.session;
+      if (!session) return;
+      const lesson = content.lessons.find(item => item.id === session.lessonId);
+      const node = this.data.node;
+      const option = node.options[this.selection];
+      if (!option) return;
+      if (!option.correct) {
+        session.mistakes += 1;
+        this.feedback = option.feedback;
+        this.persist();
+        this.refresh();
+        return;
+      }
+      if (!session.phrases.includes(option.audio)) session.phrases.push(option.audio);
+      const next = option.next || node.next;
+      if (next === 'done') {
+        this.result = { lessonId: lesson.id, title: lesson.title, goal: lesson.goal, location: lesson.location,
+          phrases: session.phrases.slice(), mistakes: session.mistakes };
+        const previous = this.profile.completed[lesson.id];
+        this.profile.completed[lesson.id] = {
+          date: Date.now(), bestMistakes: previous ? Math.min(previous.bestMistakes, session.mistakes) : session.mistakes
+        };
+        this.profile.session = null;
+        this.translations = {};
+        this.view = 'result';
+      } else {
+        session.nodeId = next;
+      }
+      this.selection = -1;
+      this.feedback = '';
+      this.hint = false;
+      this.dialogueTranslation = false;
+      this.persist();
+      this.refresh();
+    },
+    savePhrase(id) {
+      if (phraseIndex[id] && !this.profile.saved[id]) this.profile.saved[id] = { due: Date.now(), level: 0 };
+    },
+    search(event) { this.query = event.detail.value; this.refresh(); },
+    setting(event) {
+      const key = event.currentTarget.dataset.key;
+      if (!Object.prototype.hasOwnProperty.call(this.profile.settings, key)) return;
+      this.profile.settings[key] = !!event.detail.value;
+      if (key === 'sound' && !event.detail.value) this.stopAudio();
+      this.persist();
+      this.refresh();
+    },
+    playAudio(id) {
+      if (!audioPhrases[id]) return;
+      if (!this.profile.settings.sound) {
+        wx.showToast({ title: 'Turn on audio in Settings', icon: 'none' });
+        return;
+      }
+      if (!this.audio) {
+        this.audio = wx.createInnerAudioContext();
+        this.audio.onError(() => wx.showToast({ title: 'Audio unavailable. Please try again.', icon: 'none' }));
+      }
+      this.audio.stop();
+      this.audio.src = '/voice/' + id + '.mp3';
+      this.audio.playbackRate = this.profile.settings.slow ? 0.8 : 1;
+      this.audio.play();
+    }
+  };
+}
+
+module.exports = { createPage, restore, freshState, phraseIndex, KEY };
+; return module.exports; })();
+const wxml="<view class=\"app\">\n  <view wx:if=\"{{storageWarning}}\" class=\"notice\">{{storageWarning}}</view>\n\n  <view wx:if=\"{{view === 'map'}}\" class=\"map-screen\">\n    <view class=\"map-heading\">\n      <view class=\"eyebrow\">CHINESE THROUGH EVERYDAY LIFE</view>\n      <view class=\"title\">Explore the city</view>\n      <view class=\"subtitle\">Choose a place. Start a conversation.</view>\n      <view class=\"journey\"><text>{{completed}} of 18 dialogues</text><text>{{stamps}} / 6 city stamps</text></view>\n    </view>\n    <view class=\"city\">\n      <image class=\"city-image\" src=\"{{mapScene}}\" mode=\"aspectFill\"></image>\n      <button wx:for=\"{{locations}}\" wx:key=\"id\" class=\"map-pin {{item.selected ? 'is-selected' : ''}} {{item.done === 3 ? 'is-complete' : ''}}\" style=\"left:{{item.x}}%;top:{{item.y}}%;\" data-action=\"selectLocation\" data-id=\"{{item.id}}\" bindtap=\"act\">\n        <text wx:if=\"{{item.selected}}\" class=\"pin-dot\">●</text><text>{{item.name}}</text><text wx:if=\"{{item.done === 3}}\" class=\"pin-check\"> ✓</text>\n      </button>\n    </view>\n    <view class=\"selected-place\">\n      <view class=\"place-top\">\n        <image class=\"place-thumb\" src=\"{{scene}}\" mode=\"aspectFill\"></image>\n        <view class=\"place-copy\"><view class=\"location-name\">{{location.name}} <text>{{location.zh}}</text></view><view class=\"small\">{{location.description}}</view></view>\n      </view>\n      <button class=\"primary\" data-action=\"openLocation\" data-id=\"{{location.id}}\" bindtap=\"act\">Explore {{location.name}} <text>→</text></button>\n      <button wx:if=\"{{resumeTitle}}\" class=\"resume\" data-action=\"resume\" bindtap=\"act\">Continue “{{resumeTitle}}” →</button>\n    </view>\n  </view>\n\n  <view wx:if=\"{{view === 'location'}}\" class=\"location-screen\">\n    <view class=\"page-top\"><button class=\"back\" data-action=\"backMap\" bindtap=\"act\">←</button><text>{{location.name}}</text><text class=\"quiet\">{{location.zh}}</text></view>\n    <image class=\"location-hero\" src=\"{{scene}}\" mode=\"aspectFill\"></image>\n    <view class=\"padded\">\n      <view class=\"eyebrow\">YOUR NEXT CONVERSATION</view>\n      <view class=\"title\">{{location.name}}, in Chinese</view>\n      <view class=\"subtitle\">{{location.description}}</view>\n      <button wx:for=\"{{lessons}}\" wx:key=\"id\" class=\"lesson-row\" data-action=\"startLesson\" data-id=\"{{item.id}}\" bindtap=\"act\">\n        <view class=\"lesson-seal {{item.done ? 'completed-seal' : ''}}\">{{item.done ? '✓' : item.number}}</view>\n        <view class=\"lesson-copy\"><view class=\"lesson-name\">{{item.title}}</view><view class=\"small\">{{item.subtitle}}</view><view class=\"lesson-meta\">{{item.length}} turns · {{item.resume ? 'Resume your dialogue' : item.done ? 'Completed · practice again' : 'Ready to practice'}}</view></view>\n        <text class=\"arrow\">→</text>\n      </button>\n      <view class=\"learning-note\">Complete all three dialogues to collect your {{location.name}} stamp.</view>\n      <view wx:if=\"{{location.id === 'hospital'}}\" class=\"learning-note\">These fictional conversations are for language practice.</view>\n    </view>\n  </view>\n\n  <view wx:if=\"{{view === 'dialogue' && node}}\" class=\"dialogue-screen\">\n    <view class=\"page-top\"><button class=\"back\" data-action=\"exitLesson\" bindtap=\"act\">←</button><view class=\"dialogue-title\"><text>{{location.name}}</text><view class=\"small\">{{activeLesson.title}}</view></view><text class=\"turn-count\">{{stepNumber}} / {{activeLesson.length}}</text></view>\n    <view class=\"progress\"><view class=\"progress-fill\" style=\"width:{{progress}}%;\"></view></view>\n    <image class=\"dialogue-hero\" src=\"{{scene}}\" mode=\"aspectFill\"></image>\n    <view class=\"dialogue-body\">\n      <view class=\"speech\">\n        <view class=\"speaker\">{{location.partner}}</view>\n        <view class=\"speech-top\"><text class=\"chinese\">{{node.prompt.zh}}</text><button class=\"audio-button\" aria-label=\"Listen to the speaker\" data-action=\"audio\" data-id=\"{{node.prompt.audio}}\" bindtap=\"act\">♪</button></view>\n        <view wx:if=\"{{settings.pinyin}}\" class=\"pinyin\">{{node.prompt.py}}</view>\n        <view wx:if=\"{{dialogueTranslation}}\" class=\"translation\">{{node.prompt.en}}</view>\n        <button class=\"translation-toggle\" data-action=\"translateDialogue\" bindtap=\"act\">{{dialogueTranslation ? 'Hide translation' : 'Show translation'}}</button>\n        <button class=\"save-inline\" disabled=\"{{promptSaved}}\" data-action=\"savePhrase\" data-id=\"{{node.prompt.audio}}\" bindtap=\"act\">{{promptSaved ? '✓ Saved' : '＋ Save phrase'}}</button>\n      </view>\n      <view class=\"reply-heading\"><text>Choose your reply</text><button class=\"hint-button\" data-action=\"hint\" bindtap=\"act\">{{hint ? 'Hide hint' : 'Need a hint?'}}</button></view>\n      <view wx:if=\"{{hint}}\" class=\"hint\">{{node.hint}}</view>\n      <view wx:for=\"{{node.options}}\" wx:key=\"audio\" class=\"answer {{selection === index ? 'answer-selected' : ''}} {{feedback && selection === index ? 'answer-error' : ''}}\">\n        <button class=\"audio-button answer-audio\" aria-label=\"Listen to this reply\" data-action=\"audio\" data-id=\"{{item.audio}}\" bindtap=\"act\">♪</button>\n        <button class=\"answer-choice\" data-action=\"choose\" data-index=\"{{index}}\" bindtap=\"act\"><view class=\"answer-copy\"><view class=\"answer-zh\">{{item.zh}}</view><view wx:if=\"{{settings.pinyin}}\" class=\"answer-py\">{{item.py}}</view><view wx:if=\"{{dialogueTranslation}}\" class=\"answer-en\">{{item.en}}</view></view><view class=\"radio\"><view wx:if=\"{{selection === index}}\" class=\"radio-dot\"></view></view></button>\n      </view>\n      <view wx:if=\"{{feedback}}\" class=\"feedback\">{{feedback}}</view>\n      <button class=\"primary\" disabled=\"{{selection === -1}}\" data-action=\"confirm\" bindtap=\"act\">{{feedback ? 'Try again' : stepNumber === activeLesson.length ? 'Finish conversation' : 'Continue'}} →</button>\n      <view class=\"exit-note\">You can leave any time. Your place is saved.</view>\n    </view>\n  </view>\n\n  <view wx:if=\"{{view === 'result' && result}}\" class=\"padded result-screen\">\n    <view class=\"stamp\"><view class=\"stamp-zh\">{{location.zh}}</view><view class=\"stamp-name\">{{location.name}}</view><view class=\"stamp-check\">{{location.done === 3 ? '✓' : location.done + ' / 3'}}</view></view>\n    <view class=\"title centered\">Conversation complete!</view>\n    <view class=\"subtitle centered\">{{result.goal}}</view>\n    <view class=\"result-meta\">{{result.mistakes === 0 ? 'You understood every turn.' : 'You kept going and finished the conversation.'}}</view>\n    <view class=\"section-title\">Your phrases</view>\n    <view wx:for=\"{{resultPhrases}}\" wx:key=\"audio\" class=\"phrase\">\n      <view class=\"phrase-top\"><text class=\"answer-zh\">{{item.zh}}</text><button class=\"audio-button\" data-action=\"audio\" data-id=\"{{item.audio}}\" bindtap=\"act\">♪</button></view>\n      <view wx:if=\"{{settings.pinyin}}\" class=\"pinyin\">{{item.py}}</view>\n      <view wx:if=\"{{item.showTranslation}}\" class=\"translation\">{{item.en}}</view>\n      <button class=\"translation-toggle\" data-action=\"translatePhrase\" data-id=\"{{item.audio}}\" bindtap=\"act\">{{item.showTranslation ? 'Hide translation' : 'Show translation'}}</button>\n    </view>\n    <button class=\"outline\" disabled=\"{{allResultSaved}}\" data-action=\"saveAll\" bindtap=\"act\">{{allResultSaved ? '✓ Phrases saved to Dictionary' : '＋ Save all phrases'}}</button>\n    <button wx:if=\"{{nextLessonId}}\" class=\"primary\" data-action=\"startLesson\" data-id=\"{{nextLessonId}}\" bindtap=\"act\">Next conversation →</button>\n    <button wx:else class=\"primary\" data-action=\"backMap\" bindtap=\"act\">Back to the city →</button>\n    <button class=\"text-button\" data-action=\"startLesson\" data-id=\"{{result.lessonId}}\" data-restart=\"yes\" bindtap=\"act\">Practice again</button>\n    <button class=\"text-button\" data-action=\"backMap\" bindtap=\"act\">Back to locations</button>\n  </view>\n\n  <view wx:if=\"{{view === 'dictionary'}}\" class=\"padded dictionary-screen\">\n    <view class=\"eyebrow\">WORDS TO TAKE WITH YOU</view>\n    <view class=\"title\">Your dictionary</view>\n    <view class=\"subtitle\">{{savedCount}} saved phrases · {{due}} ready to review</view>\n    <button wx:if=\"{{due}}\" class=\"primary\" data-action=\"review\" bindtap=\"act\">Review {{due}} {{due === 1 ? 'phrase' : 'phrases'}} →</button>\n    <view wx:if=\"{{savedCount}}\" class=\"search-wrap\"><input class=\"search\" placeholder=\"Search Chinese, pinyin or English\" value=\"{{query}}\" bindinput=\"search\" confirm-type=\"search\"></input></view>\n    <view wx:if=\"{{savedCount}}\" class=\"filters\">\n      <button class=\"filter {{filter === 'all' ? 'filter-active' : ''}}\" data-action=\"filter\" data-id=\"all\" bindtap=\"act\">All</button>\n      <button wx:for=\"{{locations}}\" wx:key=\"id\" class=\"filter {{filter === item.id ? 'filter-active' : ''}}\" data-action=\"filter\" data-id=\"{{item.id}}\" bindtap=\"act\">{{item.name}}</button>\n    </view>\n    <view wx:if=\"{{!savedCount}}\" class=\"empty\">\n      <view class=\"empty-symbol\">字</view><view class=\"section-title\">Your first phrase is waiting</view><view class=\"subtitle\">Save useful phrases during a dialogue or after you finish one.</view>\n      <button class=\"primary\" data-action=\"backMap\" bindtap=\"act\">Explore the city →</button>\n    </view>\n    <view wx:elif=\"{{!words.length}}\" class=\"empty\"><view class=\"section-title\">No matching phrases</view><view class=\"subtitle\">Try another search or location.</view></view>\n    <view wx:for=\"{{words}}\" wx:key=\"audio\" class=\"phrase\">\n      <view class=\"word-meta\">{{item.locationName}} <text wx:if=\"{{item.dueNow}}\"> · Ready to review</text></view>\n      <view class=\"phrase-top\"><text class=\"answer-zh\">{{item.zh}}</text><button class=\"audio-button\" data-action=\"audio\" data-id=\"{{item.audio}}\" bindtap=\"act\">♪</button></view>\n      <view wx:if=\"{{settings.pinyin}}\" class=\"pinyin\">{{item.py}}</view>\n      <view wx:if=\"{{item.showTranslation}}\" class=\"translation\">{{item.en}}</view>\n      <button class=\"translation-toggle\" data-action=\"translatePhrase\" data-id=\"{{item.audio}}\" bindtap=\"act\">{{item.showTranslation ? 'Hide translation' : 'Show translation'}}</button>\n    </view>\n  </view>\n\n  <view wx:if=\"{{view === 'review'}}\" class=\"padded review-screen\">\n    <view class=\"page-top\"><button class=\"back\" data-action=\"tab\" data-view=\"dictionary\" bindtap=\"act\">←</button><text>Phrase practice</text><text class=\"turn-count\">{{reviewCount}} / {{reviewTotal}}</text></view>\n    <view wx:if=\"{{reviewPhrase}}\" class=\"review-content\">\n      <view class=\"eyebrow\">WHAT DOES THIS MEAN?</view>\n      <view class=\"review-card\"><view class=\"review-zh\">{{reviewPhrase.zh}}</view><button class=\"audio-button\" data-action=\"audio\" data-id=\"{{reviewPhrase.audio}}\" bindtap=\"act\">♪</button><view wx:if=\"{{revealed}}\" class=\"pinyin\">{{reviewPhrase.py}}</view><view wx:if=\"{{revealed}}\" class=\"translation\">{{reviewPhrase.en}}</view></view>\n      <button wx:if=\"{{!revealed}}\" class=\"primary\" data-action=\"reveal\" bindtap=\"act\">Show meaning</button>\n      <view wx:else><button class=\"primary\" data-action=\"rate\" data-remember=\"yes\" bindtap=\"act\">I remembered it</button><button class=\"outline\" data-action=\"rate\" data-remember=\"no\" bindtap=\"act\">Let’s practice it again</button></view>\n    </view>\n    <view wx:else class=\"empty\"><view class=\"empty-symbol\">✓</view><view class=\"title\">Practice complete</view><view class=\"subtitle\">{{reviewCount ? 'You have reviewed today’s phrases. Come back as they become due.' : 'Your saved phrases are up to date.'}}</view><button class=\"primary\" data-action=\"tab\" data-view=\"dictionary\" bindtap=\"act\">Back to dictionary</button></view>\n  </view>\n\n  <view wx:if=\"{{view === 'settings'}}\" class=\"padded settings-screen\">\n    <view class=\"eyebrow\">MAKE YOURSELF AT HOME</view><view class=\"title\">Settings</view><view class=\"subtitle\">Learn at your own pace.</view>\n    <view class=\"setting-row\"><view><view class=\"section-title\">Show pinyin</view><view class=\"small\">Read the pronunciation above the translation.</view></view><switch checked=\"{{settings.pinyin}}\" color=\"#34774b\" data-key=\"pinyin\" bindchange=\"setting\"></switch></view>\n    <view class=\"setting-row\"><view><view class=\"section-title\">Translation on demand</view><view class=\"small\">Tap Show translation in a dialogue or beneath a saved phrase.</view></view></view>\n    <view class=\"setting-row\"><view><view class=\"section-title\">Audio</view><view class=\"small\">Listen to the Chinese phrases.</view></view><switch checked=\"{{settings.sound}}\" color=\"#34774b\" data-key=\"sound\" bindchange=\"setting\"></switch></view>\n    <view class=\"setting-row\"><view><view class=\"section-title\">Slower playback</view><view class=\"small\">Listen at a more relaxed pace.</view></view><switch checked=\"{{settings.slow}}\" color=\"#34774b\" data-key=\"slow\" bindchange=\"setting\"></switch></view>\n    <view class=\"section-title passport-heading\">Your city passport</view><view class=\"small\">{{completed}} / 18 dialogues complete. Collect a stamp by completing all three dialogues in a location.</view>\n    <view class=\"passport\"><view wx:for=\"{{locations}}\" wx:key=\"id\" class=\"passport-stamp {{item.done === 3 ? 'earned' : ''}}\"><view>{{item.zh}}</view><text>{{item.name}}</text><text>{{item.done}} / 3</text></view></view>\n    <view class=\"about\"><view class=\"about-name\">小朋友</view><view class=\"small\">Chinese through everyday life.</view><view class=\"small\">Progress and saved phrases stay on this device.</view></view>\n  </view>\n\n  <view wx:if=\"{{view === 'map' || view === 'location' || view === 'dictionary' || view === 'settings'}}\" class=\"bottom-nav\">\n    <button class=\"nav-item {{view === 'map' || view === 'location' ? 'nav-active' : ''}}\" data-action=\"tab\" data-view=\"map\" bindtap=\"act\"><text class=\"nav-icon\">⌖</text><text>Locations</text></button>\n    <button class=\"nav-item {{view === 'dictionary' ? 'nav-active' : ''}}\" data-action=\"tab\" data-view=\"dictionary\" bindtap=\"act\"><text class=\"nav-icon\">▤</text><text>Dictionary</text></button>\n    <button class=\"nav-item {{view === 'settings' ? 'nav-active' : ''}}\" data-action=\"tab\" data-view=\"settings\" bindtap=\"act\"><text class=\"nav-icon\">⚙</text><text>Settings</text></button>\n  </view>\n</view>\n";
+function setScale() {
+  document.documentElement.style.setProperty('--rpx', Math.min(500, innerWidth) / 750 + 'px');
+}
+setScale();
+addEventListener('resize', setScale);
+const audioPlayer = new Audio();
+let audioError = () => {};
+audioPlayer.addEventListener('error', () => audioError());
+window.wx = {
+  getStorageSync(key) { const text = localStorage.getItem(key); return text ? JSON.parse(text) : null; },
+  setStorageSync(key, value) { localStorage.setItem(key, JSON.stringify(value)); },
+  showToast({ title }) {
+    document.querySelectorAll('.toast').forEach(element => element.remove());
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = title;
+    document.body.append(toast);
+    setTimeout(() => toast.remove(), 3000);
+  },
+  createInnerAudioContext() {
+    return {
+      set src(value) { audioPlayer.src = value; },
+      set playbackRate(value) { audioPlayer.playbackRate = value; },
+      play() { audioPlayer.play().catch(() => audioError()); },
+      stop() { audioPlayer.pause(); audioPlayer.currentTime = 0; },
+      destroy() { audioPlayer.pause(); },
+      onError(callback) { audioError = callback; }
+    };
+  }
+};
+
+const source = new DOMParser().parseFromString(wxml, 'text/html');
+function evaluate(expression, scope) {
+  return Function(...Object.keys(scope), 'return (' + expression + ')')(...Object.values(scope));
+}
+function interpolate(value, scope) {
+  const exact = value.match(/^{{([^{}]*)}}$/);
+  if (exact) return evaluate(exact[1], scope);
+  return value.replace(/{{([\s\S]*?)}}/g, (_, expr) => String(evaluate(expr, scope)));
+}
+function drawChildren(sourceNode, destination, scope) {
+  let conditionMatched = false;
+  for (const child of sourceNode.childNodes) {
+    if (child.nodeType === 3) {
+      if (child.textContent.trim()) destination.append(document.createTextNode(interpolate(child.textContent, scope)));
+      continue;
+    }
+    if (child.nodeType !== 1) continue;
+    if (child.hasAttribute('wx:if')) {
+      conditionMatched = !!interpolate(child.getAttribute('wx:if'), scope);
+      if (!conditionMatched) continue;
+    } else if (child.hasAttribute('wx:elif')) {
+      const visible = !conditionMatched && !!interpolate(child.getAttribute('wx:elif'), scope);
+      conditionMatched = conditionMatched || visible;
+      if (!visible) continue;
+    } else if (child.hasAttribute('wx:else')) {
+      if (conditionMatched) continue;
+      conditionMatched = true;
+    } else {
+      conditionMatched = false;
+    }
+    if (child.hasAttribute('wx:for')) {
+      const values = interpolate(child.getAttribute('wx:for'), scope);
+      values.forEach((item, index) => {
+        const clone = child.cloneNode(true);
+        clone.removeAttribute('wx:for');
+        drawElement(clone, destination, Object.assign({}, scope, { item, index }));
+      });
+    } else {
+      drawElement(child, destination, scope);
+    }
+  }
+}
+function drawElement(sourceNode, destination, scope) {
+  const tag = sourceNode.tagName.toLowerCase();
+  const names = { view: 'div', text: 'span', image: 'img', switch: 'input' };
+  const element = document.createElement(names[tag] || tag);
+  if (tag === 'switch') {
+    element.type = 'checkbox';
+    element.className = 'preview-switch';
+    element.setAttribute('aria-label', sourceNode.parentElement?.querySelector('.section-title')?.textContent || 'Setting');
+  }
+  for (const attribute of sourceNode.attributes) {
+    const key = attribute.name;
+    if (key.startsWith('wx:') || key.startsWith('bind') || key === 'mode' || key === 'confirm-type' || key === 'color') continue;
+    const value = interpolate(attribute.value, scope);
+    if (key === 'checked' || key === 'disabled') element[key] = !!value;
+    else if (key === 'value') element.value = value;
+    else if (key === 'src') {
+      element.src = value;
+      element.alt = '';
+    } else element.setAttribute(key, value);
+  }
+  if (sourceNode.hasAttribute('bindtap')) {
+    element.addEventListener('click', event => {
+      event.stopPropagation();
+      game[sourceNode.getAttribute('bindtap')]({ currentTarget: { dataset: { ...element.dataset } } });
+      if (game.view !== currentView) window.scrollTo(0, 0);
+      currentView = game.view;
+    });
+  }
+  for (const [binding, native] of [['bindinput', 'input'], ['bindchange', 'change']]) {
+    if (sourceNode.hasAttribute(binding)) {
+      element.addEventListener(native, () => {
+        game[sourceNode.getAttribute(binding)]({
+          currentTarget: { dataset: { ...element.dataset } },
+          detail: { value: tag === 'switch' ? element.checked : element.value }
+        });
+      });
+    }
+  }
+  drawChildren(sourceNode, element, scope);
+  destination.append(element);
+}
+let currentView = 'map';
+const game = gameController.createPage();
+window.game = game;
+game.setData = function(patch) {
+  Object.assign(this.data, patch);
+  const focused = document.activeElement;
+  const cursor = focused?.selectionStart;
+  const wasSearch = focused?.classList.contains('search');
+  const root = document.getElementById('root');
+  root.replaceChildren();
+  drawChildren(source.body, root, this.data);
+  if (wasSearch) {
+    const input = document.querySelector('.search');
+    if (input) { input.focus(); input.setSelectionRange(cursor, cursor); }
+  }
+};
+game.onLoad();
+addEventListener('pagehide', () => game.onHide());
+
+function connectTelegram() {
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg || tg.platform === 'unknown') return;
+  document.body.classList.add('in-telegram');
+  tg.ready();
+  tg.expand();
+  tg.setHeaderColor('#fff8ed');
+  tg.setBackgroundColor('#fff8ed');
+  if (tg.isVersionAtLeast('7.10')) tg.setBottomBarColor('#fff8ed');
+
+  function updateInsets() {
+    const bottom = tg.safeAreaInset ? tg.safeAreaInset.bottom : 0;
+    document.documentElement.style.setProperty('--telegram-bottom-inset', Math.max(0, bottom) + 'px');
+  }
+  updateInsets();
+  if (tg.isVersionAtLeast('8.0')) tg.onEvent('safeAreaChanged', updateInsets);
+
+  function updateBackButton() {
+    if (game.view === 'map') tg.BackButton.hide();
+    else tg.BackButton.show();
+  }
+  tg.BackButton.onClick(() => {
+    let action = 'backMap';
+    const data = {};
+    if (game.view === 'dialogue') action = 'exitLesson';
+    if (game.view === 'review') {
+      action = 'tab';
+      data.view = 'dictionary';
+    }
+    game.act({ currentTarget: { dataset: { action, ...data } } });
+    window.scrollTo(0, 0);
+  });
+  const render = game.setData.bind(game);
+  game.setData = data => {
+    render(data);
+    updateBackButton();
+  };
+  updateBackButton();
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', connectTelegram, { once: true });
+} else {
+  connectTelegram();
+}
+
+</script></body></html>
