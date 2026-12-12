@@ -88,6 +88,22 @@ button[disabled] { opacity:.45; color:inherit; }
 .answer { display:flex; align-items:center; text-align:left; width:100%; background:#fffaf0; border:calc(2 * var(--rpx)) solid #e1d6bf; padding:calc(20 * var(--rpx)) calc(22 * var(--rpx)); border-radius:calc(21 * var(--rpx)); margin-bottom:calc(15 * var(--rpx)); }
 .answer-copy { flex:1; }
 .answer-choice { display:flex; align-items:center; flex:1; min-width:0; text-align:left; }
+.answer { flex-wrap:wrap; }
+.word-link { width:100%; text-align:right; color:#52774b; font-size:calc(23 * var(--rpx)); padding-top:calc(10 * var(--rpx)); }
+.preparation .page-top { padding:0 0 calc(26 * var(--rpx)); }
+.preparation .title { font-size:calc(42 * var(--rpx)); }
+.match-count { margin:calc(24 * var(--rpx)) 0; color:#52774b; font-weight:650; }
+.match-board { display:flex; gap:calc(14 * var(--rpx)); align-items:flex-start; }
+.match-column { flex:1; min-width:0; }
+.match-label { font-size:calc(23 * var(--rpx)); color:#7c8068; margin-bottom:calc(14 * var(--rpx)); text-align:center; }
+.match-card { width:100%; min-height:calc(100 * var(--rpx)); padding:calc(18 * var(--rpx)) calc(10 * var(--rpx)); margin-bottom:calc(14 * var(--rpx)); border:calc(2 * var(--rpx)) solid #d6ceb7; border-radius:calc(16 * var(--rpx)); background:#fffcf4; font-size:calc(25 * var(--rpx)); overflow-wrap:anywhere; }
+.match-selected { border-color:#34774b; background:#e9eedb; }
+.match-complete[disabled] { opacity:.6; border-color:#9ab18e; color:#34774b; background:#e9eedb; }
+.word-overlay { position:fixed; inset:0; z-index:80; background:#18352366; display:flex; align-items:flex-end; justify-content:center; }
+.word-sheet { background:#fff8ed; border-radius:calc(30 * var(--rpx)) calc(30 * var(--rpx)) 0 0; padding:calc(30 * var(--rpx)); width:100%; max-width:500px; max-height:85vh; overflow-y:auto; padding-bottom:calc(calc(35 * var(--rpx)) + env(safe-area-inset-bottom)); }
+.word-sheet>.phrase-top { justify-content:space-between; }
+.word-sheet .text-button { margin:0; }
+.picker-source { font-size:calc(29 * var(--rpx)); line-height:1.6; margin:calc(18 * var(--rpx)) 0 calc(8 * var(--rpx)); }
 .answer .answer-audio { width:calc(60 * var(--rpx)); height:calc(60 * var(--rpx)); min-width:calc(60 * var(--rpx)); font-size:calc(32 * var(--rpx)); margin-right:calc(18 * var(--rpx)); }
 .answer-zh { font-size:calc(32 * var(--rpx)); line-height:1.5; font-weight:600; flex:1; }
 .answer-py { font-size:calc(21 * var(--rpx)); color:#88806d; line-height:1.5; margin-top:calc(4 * var(--rpx)); }
@@ -2011,7 +2027,1814 @@ const gameContent = (()=>{ const module={exports:{}}; module.exports = {
   ]
 };
 ; return module.exports; })();
-const gameController = (()=>{ const module={exports:{}}; const require=()=>gameContent; const content = require('./content');
+const gameVocabulary = (()=>{ const module={exports:{}}; module.exports = {
+  "words": [
+    {
+      "zh": "买",
+      "py": "mǎi",
+      "en": "to buy",
+      "audio": "word_b6c5a7139fda",
+      "locations": [
+        "hospital",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "水",
+      "py": "shuǐ",
+      "en": "water",
+      "audio": "word_8ffbf192934a",
+      "locations": [
+        "hotel",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "瓶",
+      "py": "píng",
+      "en": "bottle",
+      "audio": "word_2332d349e752",
+      "locations": [
+        "hotel",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "钱",
+      "py": "qián",
+      "en": "money",
+      "audio": "word_db4be6187513",
+      "locations": [
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "支付",
+      "py": "zhīfù",
+      "en": "to pay",
+      "audio": "word_9a2dba3c15a3",
+      "locations": [
+        "cafe",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "牛奶",
+      "py": "niúnǎi",
+      "en": "milk",
+      "audio": "word_4b3efd1d6e11",
+      "locations": [
+        "airport",
+        "cafe",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "哪里",
+      "py": "nǎlǐ",
+      "en": "where",
+      "audio": "word_5bfeda744c86",
+      "locations": [
+        "airport",
+        "hospital",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "冰箱",
+      "py": "bīngxiāng",
+      "en": "fridge",
+      "audio": "word_eb097d5a088d",
+      "locations": [
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "袋子",
+      "py": "dàizi",
+      "en": "bag",
+      "audio": "word_92b29a2338bd",
+      "locations": [
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "需要",
+      "py": "xūyào",
+      "en": "to need",
+      "audio": "word_d6e5de1933b4",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "衣服",
+      "py": "yīfu",
+      "en": "clothes",
+      "audio": "word_2e34963bf893",
+      "locations": [
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "大",
+      "py": "dà",
+      "en": "big",
+      "audio": "word_0889c349726f",
+      "locations": [
+        "cafe",
+        "hospital",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "试",
+      "py": "shì",
+      "en": "to try",
+      "audio": "word_14c40b82e02c",
+      "locations": [
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "合适",
+      "py": "héshì",
+      "en": "to fit; suitable",
+      "audio": "word_e523b6ab3947",
+      "locations": [
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "咖啡",
+      "py": "kāfēi",
+      "en": "coffee",
+      "audio": "word_db42244090b7",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "杯",
+      "py": "bēi",
+      "en": "cup",
+      "audio": "word_2535fb0654f7",
+      "locations": [
+        "cafe",
+        "hospital",
+        "hotel",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "热",
+      "py": "rè",
+      "en": "hot",
+      "audio": "word_1aff05b63671",
+      "locations": [
+        "cafe",
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "冰",
+      "py": "bīng",
+      "en": "ice; iced",
+      "audio": "word_6c20967f8a22",
+      "locations": [
+        "airport",
+        "cafe",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "中杯",
+      "py": "zhōng bēi",
+      "en": "medium cup",
+      "audio": "word_0753a8bb86a2",
+      "locations": [
+        "cafe"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "大杯",
+      "py": "dà bēi",
+      "en": "large cup",
+      "audio": "word_df8e59aa2b05",
+      "locations": [
+        "cafe",
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "糖",
+      "py": "táng",
+      "en": "sugar",
+      "audio": "word_3d8cd510d07e",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "加",
+      "py": "jiā",
+      "en": "to add",
+      "audio": "word_a3c0639a09ec",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "一点",
+      "py": "yìdiǎn",
+      "en": "a little",
+      "audio": "word_6cd7ceb40116",
+      "locations": [
+        "cafe",
+        "hospital",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "其他",
+      "py": "qítā",
+      "en": "other",
+      "audio": "word_1a26edf94a81",
+      "locations": [
+        "cafe",
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "面包",
+      "py": "miànbāo",
+      "en": "bread",
+      "audio": "word_008ceac850ee",
+      "locations": [
+        "airport",
+        "cafe",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "吃",
+      "py": "chī",
+      "en": "to eat",
+      "audio": "word_a10d4d5a63e6",
+      "locations": [
+        "cafe"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "打包",
+      "py": "dǎbāo",
+      "en": "to pack to go",
+      "audio": "word_aa2221c188da",
+      "locations": [
+        "cafe",
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "一共",
+      "py": "yígòng",
+      "en": "altogether",
+      "audio": "word_ab2d08acedb2",
+      "locations": [
+        "cafe"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "扫码",
+      "py": "sǎomǎ",
+      "en": "to scan a code",
+      "audio": "word_b8a8fe0d6a8f",
+      "locations": [
+        "cafe"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "登机口",
+      "py": "dēngjīkǒu",
+      "en": "boarding gate",
+      "audio": "word_3036cbdf5f37",
+      "locations": [
+        "airport",
+        "hospital",
+        "hotel",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "直走",
+      "py": "zhí zǒu",
+      "en": "to go straight",
+      "audio": "word_179336a567ce",
+      "locations": [
+        "airport",
+        "cafe"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "左转",
+      "py": "zuǒ zhuǎn",
+      "en": "to turn left",
+      "audio": "word_21100326ee48",
+      "locations": [
+        "airport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "帮助",
+      "py": "bāngzhù",
+      "en": "help",
+      "audio": "word_adf465ebf0e6",
+      "locations": [
+        "airport",
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "护照",
+      "py": "hùzhào",
+      "en": "passport",
+      "audio": "word_20c9f8a410a8",
+      "locations": [
+        "airport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "行李",
+      "py": "xíngli",
+      "en": "luggage",
+      "audio": "word_d585218ece32",
+      "locations": [
+        "airport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "箱子",
+      "py": "xiāngzi",
+      "en": "suitcase",
+      "audio": "word_41a1632f0474",
+      "locations": [
+        "airport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "靠窗",
+      "py": "kào chuāng",
+      "en": "by the window",
+      "audio": "word_913d5054bdb9",
+      "locations": [
+        "airport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "座位",
+      "py": "zuòwèi",
+      "en": "seat",
+      "audio": "word_d3b8067d9253",
+      "locations": [
+        "airport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "航班",
+      "py": "hángbān",
+      "en": "flight",
+      "audio": "word_1ae5c3a61d49",
+      "locations": [
+        "airport",
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "现在",
+      "py": "xiànzài",
+      "en": "now",
+      "audio": "word_a511e8442ff2",
+      "locations": [
+        "airport",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "登机",
+      "py": "dēngjī",
+      "en": "to board",
+      "audio": "word_03389f49cdf4",
+      "locations": [
+        "airport",
+        "hospital",
+        "hotel",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "下午",
+      "py": "xiàwǔ",
+      "en": "afternoon",
+      "audio": "word_1dfaab6548e1",
+      "locations": [
+        "airport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "开始",
+      "py": "kāishǐ",
+      "en": "to start",
+      "audio": "word_79cc871ca992",
+      "locations": [
+        "airport",
+        "hospital",
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "预订",
+      "py": "yùdìng",
+      "en": "reservation; to book",
+      "audio": "word_11975ab9bbc4",
+      "locations": [
+        "hotel",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "房间",
+      "py": "fángjiān",
+      "en": "room",
+      "audio": "word_dab2ced9277b",
+      "locations": [
+        "cafe",
+        "hotel",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "姓",
+      "py": "xìng",
+      "en": "surname; to be surnamed",
+      "audio": "word_003e1ac943ef",
+      "locations": [
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "谢谢",
+      "py": "xièxie",
+      "en": "thank you",
+      "audio": "word_3d43bc74a646",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "早餐",
+      "py": "zǎocān",
+      "en": "breakfast",
+      "audio": "word_cc13bb155632",
+      "locations": [
+        "hotel",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "几点",
+      "py": "jǐ diǎn",
+      "en": "what time",
+      "audio": "word_b2edc79a8a6a",
+      "locations": [
+        "airport",
+        "hotel",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "餐厅",
+      "py": "cāntīng",
+      "en": "restaurant",
+      "audio": "word_8eafe03b6778",
+      "locations": [
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "退房",
+      "py": "tuìfáng",
+      "en": "to check out",
+      "audio": "word_b16b23b49471",
+      "locations": [
+        "hospital",
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "中午",
+      "py": "zhōngwǔ",
+      "en": "noon",
+      "audio": "word_0c5382c1dbbb",
+      "locations": [
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "空调",
+      "py": "kōngtiáo",
+      "en": "air conditioning",
+      "audio": "word_0f48e5355916",
+      "locations": [
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "工作",
+      "py": "gōngzuò",
+      "en": "to work",
+      "audio": "word_dd9fc2c0a1aa",
+      "locations": [
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "马上",
+      "py": "mǎshàng",
+      "en": "right away",
+      "audio": "word_4a7a8bebcfa0",
+      "locations": [
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "等",
+      "py": "děng",
+      "en": "to wait",
+      "audio": "word_3d3e17a162e7",
+      "locations": [
+        "hospital",
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "火车站",
+      "py": "huǒchēzhàn",
+      "en": "train station",
+      "audio": "word_305572c53383",
+      "locations": [
+        "cafe",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "坐",
+      "py": "zuò",
+      "en": "to ride; to sit",
+      "audio": "word_4a1e3b19faa5",
+      "locations": [
+        "airport",
+        "cafe",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "对面",
+      "py": "duìmiàn",
+      "en": "opposite; across from",
+      "audio": "word_5dd1aaaf2195",
+      "locations": [
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "车站",
+      "py": "chēzhàn",
+      "en": "station; stop",
+      "audio": "word_977097fb7855",
+      "locations": [
+        "cafe",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "酒店",
+      "py": "jiǔdiàn",
+      "en": "hotel",
+      "audio": "word_f01540c8a609",
+      "locations": [
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "去",
+      "py": "qù",
+      "en": "to go",
+      "audio": "word_033fd274f014",
+      "locations": [
+        "cafe",
+        "hospital",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "时间",
+      "py": "shíjiān",
+      "en": "time",
+      "audio": "word_89b4aa6364ce",
+      "locations": [
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "分钟",
+      "py": "fēnzhōng",
+      "en": "minute",
+      "audio": "word_28bf227b9bf7",
+      "locations": [
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "告诉",
+      "py": "gàosu",
+      "en": "to tell",
+      "audio": "word_0a627b696296",
+      "locations": [
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "下车",
+      "py": "xià chē",
+      "en": "to get off a vehicle",
+      "audio": "word_76c1500b91a5",
+      "locations": [
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "站",
+      "py": "zhàn",
+      "en": "stop; station",
+      "audio": "word_bc07b7b167d7",
+      "locations": [
+        "cafe",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "到",
+      "py": "dào",
+      "en": "to arrive; to reach",
+      "audio": "word_792bbe6e08f5",
+      "locations": [
+        "cafe",
+        "hospital",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "两",
+      "py": "liǎng",
+      "en": "two",
+      "audio": "word_aaaf4cd73842",
+      "locations": [
+        "airport",
+        "hospital",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "嗓子",
+      "py": "sǎngzi",
+      "en": "throat",
+      "audio": "word_190dd443c935",
+      "locations": [
+        "hospital",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "疼",
+      "py": "téng",
+      "en": "to hurt",
+      "audio": "word_060d89797a02",
+      "locations": [
+        "hospital",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "天",
+      "py": "tiān",
+      "en": "day",
+      "audio": "word_c3304d1e49e3",
+      "locations": [
+        "cafe",
+        "hospital",
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "前",
+      "py": "qián",
+      "en": "before; ago",
+      "audio": "word_073d8528405e",
+      "locations": [
+        "airport",
+        "hospital",
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "诊室",
+      "py": "zhěnshì",
+      "en": "consultation room",
+      "audio": "word_26b56cd32c22",
+      "locations": [
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "挂号",
+      "py": "guàhào",
+      "en": "to register for a consultation",
+      "audio": "word_1fa7026cb9f6",
+      "locations": [
+        "cafe",
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "预约",
+      "py": "yùyuē",
+      "en": "appointment",
+      "audio": "word_31376ec5020f",
+      "locations": [
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "填写",
+      "py": "tiánxiě",
+      "en": "to fill in",
+      "audio": "word_a2272f4d48dd",
+      "locations": [
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "表",
+      "py": "biǎo",
+      "en": "form",
+      "audio": "word_6a954390e365",
+      "locations": [
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "等候",
+      "py": "děnghòu",
+      "en": "to wait",
+      "audio": "word_85da9054d8dd",
+      "locations": [
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "楼",
+      "py": "lóu",
+      "en": "floor; storey",
+      "audio": "word_598e54413851",
+      "locations": [
+        "hospital",
+        "hotel",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "再",
+      "py": "zài",
+      "en": "again",
+      "audio": "word_95fd8be0d991",
+      "locations": [
+        "airport",
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "说",
+      "py": "shuō",
+      "en": "to speak; to say",
+      "audio": "word_be3058692f12",
+      "locations": [
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "慢",
+      "py": "màn",
+      "en": "slow",
+      "audio": "word_9aadfb450091",
+      "locations": [
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "明白",
+      "py": "míngbai",
+      "en": "to understand",
+      "audio": "word_b3b23d1a808d",
+      "locations": [
+        "airport",
+        "hospital",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "你好",
+      "py": "nǐ hǎo",
+      "en": "hello",
+      "audio": "word_440ee0853ad1",
+      "locations": [
+        "airport",
+        "cafe",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "请问",
+      "py": "qǐngwèn",
+      "en": "excuse me; may I ask",
+      "audio": "word_c0aaf7235e69",
+      "locations": [
+        "airport",
+        "hospital",
+        "hotel",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "我",
+      "py": "wǒ",
+      "en": "I; me",
+      "audio": "word_34f201bc507e",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "你",
+      "py": "nǐ",
+      "en": "you",
+      "audio": "word_5630b886f9cd",
+      "locations": [
+        "airport",
+        "cafe",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "您",
+      "py": "nín",
+      "en": "you (polite)",
+      "audio": "word_7a424449a320",
+      "locations": [
+        "airport",
+        "hospital",
+        "hotel",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "想",
+      "py": "xiǎng",
+      "en": "would like; to want",
+      "audio": "word_a48f3ad06d5e",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "要",
+      "py": "yào",
+      "en": "to want",
+      "audio": "word_93e27107a133",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "什么",
+      "py": "shénme",
+      "en": "what",
+      "audio": "word_1d57c0fe68f2",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "可以",
+      "py": "kěyǐ",
+      "en": "can; may",
+      "audio": "word_79176103e6df",
+      "locations": [
+        "cafe",
+        "hospital",
+        "hotel",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "用",
+      "py": "yòng",
+      "en": "to use",
+      "audio": "word_61410653c6e9",
+      "locations": [
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "微信",
+      "py": "Wēixìn",
+      "en": "WeChat",
+      "audio": "word_68406df395e4",
+      "locations": [
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "这里",
+      "py": "zhèlǐ",
+      "en": "here",
+      "audio": "word_668d8b1bb447",
+      "locations": [
+        "cafe",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "那边",
+      "py": "nàbiān",
+      "en": "over there",
+      "audio": "word_788e339010bc",
+      "locations": [
+        "airport",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "好",
+      "py": "hǎo",
+      "en": "good; okay",
+      "audio": "word_27e4fe4c3fe2",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "不",
+      "py": "bù",
+      "en": "not; no",
+      "audio": "word_8fa7401e9077",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "没有",
+      "py": "méiyǒu",
+      "en": "not have",
+      "audio": "word_8dcff1ebe333",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "有",
+      "py": "yǒu",
+      "en": "to have; there is",
+      "audio": "word_fbd5b75066a6",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "的",
+      "py": "de",
+      "en": "possessive or descriptive particle",
+      "audio": "word_0746bd624955",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "还是",
+      "py": "háishi",
+      "en": "or (in a question)",
+      "audio": "word_31fd0bc3de91",
+      "locations": [
+        "airport",
+        "cafe"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "请",
+      "py": "qǐng",
+      "en": "please",
+      "audio": "word_18f5d6e11ca7",
+      "locations": [
+        "airport",
+        "hospital",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "吗",
+      "py": "ma",
+      "en": "yes/no question particle",
+      "audio": "word_8c49e4b3edb7",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "在",
+      "py": "zài",
+      "en": "at; in",
+      "audio": "word_686b703f41f3",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "这",
+      "py": "zhè",
+      "en": "this",
+      "audio": "word_542523173c3e",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "一",
+      "py": "yī",
+      "en": "one",
+      "audio": "word_d274eee8a175",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "个",
+      "py": "ge",
+      "en": "general measure word",
+      "audio": "word_f7b2a6ee68ec",
+      "locations": [
+        "airport",
+        "cafe",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "喝",
+      "py": "hē",
+      "en": "to drink",
+      "audio": "word_9982c5ced19a",
+      "locations": [
+        "cafe"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "就",
+      "py": "jiù",
+      "en": "just; then",
+      "audio": "word_cc4858af41b5",
+      "locations": [
+        "airport",
+        "cafe",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "找",
+      "py": "zhǎo",
+      "en": "to look for",
+      "audio": "word_76aac2ff5fb0",
+      "locations": [
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "里",
+      "py": "lǐ",
+      "en": "inside",
+      "audio": "word_c5a8f40bc028",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital",
+        "hotel",
+        "store",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "是",
+      "py": "shì",
+      "en": "to be",
+      "audio": "word_30160a21b92a",
+      "locations": [
+        "airport",
+        "cafe",
+        "hotel",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "还",
+      "py": "hái",
+      "en": "still; also",
+      "audio": "word_08819c1294b1",
+      "locations": [
+        "airport",
+        "cafe",
+        "hotel",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "从",
+      "py": "cóng",
+      "en": "from; since",
+      "audio": "word_8ab977960a69",
+      "locations": [
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "什么时候",
+      "py": "shénme shíhou",
+      "en": "when",
+      "audio": "word_1418b1c645b2",
+      "locations": [
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "先",
+      "py": "xiān",
+      "en": "first",
+      "audio": "word_82d45ef2106f",
+      "locations": [
+        "airport",
+        "hospital",
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "对",
+      "py": "duì",
+      "en": "correct",
+      "audio": "word_02b83ec7ccc3",
+      "locations": [
+        "airport",
+        "hospital",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "对不起",
+      "py": "duìbuqǐ",
+      "en": "sorry",
+      "audio": "word_0e5fd9ee90e8",
+      "locations": [
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "当然",
+      "py": "dāngrán",
+      "en": "of course",
+      "audio": "word_a084ce6d9eac",
+      "locations": [
+        "hospital",
+        "store"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "快",
+      "py": "kuài",
+      "en": "fast",
+      "audio": "word_e6e99d0e57a6",
+      "locations": [],
+      "kind": "word"
+    },
+    {
+      "zh": "欢迎",
+      "py": "huānyíng",
+      "en": "welcome",
+      "audio": "word_45557f52bf1d",
+      "locations": [
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "出示",
+      "py": "chūshì",
+      "en": "to show; to present",
+      "audio": "word_14776e4332a1",
+      "locations": [
+        "airport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "托运",
+      "py": "tuōyùn",
+      "en": "to check in luggage",
+      "audio": "word_8543082ea095",
+      "locations": [
+        "airport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "靠过道",
+      "py": "kào guòdào",
+      "en": "by the aisle",
+      "audio": "word_6459340bfe19",
+      "locations": [
+        "airport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "换",
+      "py": "huàn",
+      "en": "to change",
+      "audio": "word_19c7002c7822",
+      "locations": [
+        "airport",
+        "cafe",
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "哪个",
+      "py": "nǎ ge",
+      "en": "which",
+      "audio": "word_865fb51b3145",
+      "locations": [
+        "airport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "早上",
+      "py": "zǎoshang",
+      "en": "morning",
+      "audio": "word_172fb7196ffc",
+      "locations": [
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "按时",
+      "py": "ànshí",
+      "en": "on time",
+      "audio": "word_2fcf78066d49",
+      "locations": [
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "前台",
+      "py": "qiántái",
+      "en": "reception desk",
+      "audio": "word_89408f6d5a95",
+      "locations": [
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "安排",
+      "py": "ānpái",
+      "en": "to arrange",
+      "audio": "word_6efb05246b75",
+      "locations": [
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "人",
+      "py": "rén",
+      "en": "person",
+      "audio": "word_4912771a4216",
+      "locations": [
+        "cafe",
+        "hotel",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "来",
+      "py": "lái",
+      "en": "to come",
+      "audio": "word_4b1d6193e498",
+      "locations": [
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "看",
+      "py": "kàn",
+      "en": "to look",
+      "audio": "word_5f386ebdbb5c",
+      "locations": [
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "辆",
+      "py": "liàng",
+      "en": "measure word for vehicles",
+      "audio": "word_a04c471ca644",
+      "locations": [
+        "cafe",
+        "hotel",
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "路",
+      "py": "lù",
+      "en": "road; bus route",
+      "audio": "word_de80bdbd702a",
+      "locations": [
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "马路",
+      "py": "mǎlù",
+      "en": "road",
+      "audio": "word_ae33e47f9f77",
+      "locations": [
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "带",
+      "py": "dài",
+      "en": "to take; to bring",
+      "audio": "word_35d40b6e6f67",
+      "locations": [
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "大概",
+      "py": "dàgài",
+      "en": "about; approximately",
+      "audio": "word_0b81fd89eb1b",
+      "locations": [
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "多长",
+      "py": "duō cháng",
+      "en": "how long",
+      "audio": "word_8950a8e99e3a",
+      "locations": [
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "人民广场",
+      "py": "Rénmín Guǎngchǎng",
+      "en": "People’s Square",
+      "audio": "word_4c99e50127af",
+      "locations": [
+        "transport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "不舒服",
+      "py": "bù shūfu",
+      "en": "to feel unwell",
+      "audio": "word_2a50ed7c5b69",
+      "locations": [
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "现场",
+      "py": "xiànchǎng",
+      "en": "on site",
+      "audio": "word_302e3595d27c",
+      "locations": [
+        "hospital"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "问题",
+      "py": "wèntí",
+      "en": "question; problem",
+      "audio": "word_2fb49eec39bc",
+      "locations": [
+        "hotel"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "然后",
+      "py": "ránhòu",
+      "en": "then; afterwards",
+      "audio": "word_f9c7768d6ddd",
+      "locations": [
+        "airport"
+      ],
+      "kind": "word"
+    },
+    {
+      "zh": "右转",
+      "py": "yòu zhuǎn",
+      "en": "to turn right",
+      "audio": "word_b713efaab7e2",
+      "locations": [
+        "airport"
+      ],
+      "kind": "word"
+    }
+  ],
+  "lessons": {
+    "store-1": [
+      "word_b6c5a7139fda",
+      "word_8ffbf192934a",
+      "word_2332d349e752",
+      "word_db4be6187513",
+      "word_9a2dba3c15a3"
+    ],
+    "store-2": [
+      "word_4b3efd1d6e11",
+      "word_5bfeda744c86",
+      "word_eb097d5a088d",
+      "word_92b29a2338bd",
+      "word_d6e5de1933b4"
+    ],
+    "store-3": [
+      "word_2e34963bf893",
+      "word_0889c349726f",
+      "word_14c40b82e02c",
+      "word_e523b6ab3947"
+    ],
+    "cafe-1": [
+      "word_db42244090b7",
+      "word_2535fb0654f7",
+      "word_1aff05b63671",
+      "word_6c20967f8a22",
+      "word_0753a8bb86a2"
+    ],
+    "cafe-2": [
+      "word_3d8cd510d07e",
+      "word_a3c0639a09ec",
+      "word_4b3efd1d6e11",
+      "word_6cd7ceb40116",
+      "word_1a26edf94a81"
+    ],
+    "cafe-3": [
+      "word_008ceac850ee",
+      "word_a10d4d5a63e6",
+      "word_aa2221c188da",
+      "word_ab2d08acedb2",
+      "word_b8a8fe0d6a8f"
+    ],
+    "airport-1": [
+      "word_3036cbdf5f37",
+      "word_179336a567ce",
+      "word_21100326ee48",
+      "word_adf465ebf0e6"
+    ],
+    "airport-2": [
+      "word_20c9f8a410a8",
+      "word_d585218ece32",
+      "word_41a1632f0474",
+      "word_913d5054bdb9",
+      "word_d3b8067d9253"
+    ],
+    "airport-3": [
+      "word_1ae5c3a61d49",
+      "word_a511e8442ff2",
+      "word_03389f49cdf4",
+      "word_1dfaab6548e1",
+      "word_79cc871ca992"
+    ],
+    "hotel-1": [
+      "word_11975ab9bbc4",
+      "word_dab2ced9277b",
+      "word_003e1ac943ef",
+      "word_3d43bc74a646"
+    ],
+    "hotel-2": [
+      "word_cc13bb155632",
+      "word_b2edc79a8a6a",
+      "word_8eafe03b6778",
+      "word_b16b23b49471",
+      "word_0c5382c1dbbb"
+    ],
+    "hotel-3": [
+      "word_0f48e5355916",
+      "word_dd9fc2c0a1aa",
+      "word_4a7a8bebcfa0",
+      "word_3d3e17a162e7"
+    ],
+    "transport-1": [
+      "word_305572c53383",
+      "word_4a1e3b19faa5",
+      "word_5dd1aaaf2195",
+      "word_977097fb7855"
+    ],
+    "transport-2": [
+      "word_f01540c8a609",
+      "word_033fd274f014",
+      "word_89b4aa6364ce",
+      "word_28bf227b9bf7",
+      "word_0a627b696296"
+    ],
+    "transport-3": [
+      "word_76c1500b91a5",
+      "word_bc07b7b167d7",
+      "word_792bbe6e08f5",
+      "word_aaaf4cd73842"
+    ],
+    "hospital-1": [
+      "word_190dd443c935",
+      "word_060d89797a02",
+      "word_c3304d1e49e3",
+      "word_073d8528405e",
+      "word_26b56cd32c22"
+    ],
+    "hospital-2": [
+      "word_1fa7026cb9f6",
+      "word_31376ec5020f",
+      "word_a2272f4d48dd",
+      "word_6a954390e365"
+    ],
+    "hospital-3": [
+      "word_598e54413851",
+      "word_95fd8be0d991",
+      "word_be3058692f12",
+      "word_9aadfb450091",
+      "word_b3b23d1a808d"
+    ]
+  }
+};
+; return module.exports; })();
+const gameController = (()=>{ const module={exports:{}}; const require=name=>name==='./vocabulary'?gameVocabulary:gameContent; const content = require('./content');
+const vocabulary = require('./vocabulary');
 const KEY = 'xiaopengyou.progress.v1';
 const DAY = 86400000;
 const phraseIndex = {};
@@ -2028,6 +3851,18 @@ content.lessons.forEach(lesson => Object.keys(lesson.nodes).forEach(id => {
     phraseIndex[phrase.audio] = Object.assign({}, phrase, { location: lesson.location, locations });
   });
 }));
+vocabulary.words.forEach(word => {
+  phraseIndex[word.audio] = word;
+  audioPhrases[word.audio] = word;
+});
+function shuffled(ids) {
+  const result = ids.slice();
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const value = result[i]; result[i] = result[j]; result[j] = value;
+  }
+  return result;
+}
 
 function freshState() {
   return {
@@ -2061,8 +3896,17 @@ function restore(value) {
     state.session = {
       lessonId: lesson.id, nodeId: session.nodeId,
       phrases: session.phrases.filter(id => phraseIndex[id]),
-      mistakes: Math.max(0, Number(session.mistakes) || 0)
+      mistakes: Math.max(0, Number(session.mistakes) || 0),
+      phase: ['study', 'match', 'dialogue'].includes(session.phase) ? session.phase : 'dialogue'
     };
+    const ids = vocabulary.lessons[lesson.id];
+    const match = session.match;
+    if (match && ['zh','py','en'].every(key => Array.isArray(match[key]) &&
+        match[key].length === ids.length && new Set(match[key]).size === ids.length &&
+        match[key].every(id => ids.includes(id))) && Array.isArray(match.done)) {
+      state.session.match = { zh:match.zh, py:match.py, en:match.en,
+        done: [...new Set(match.done.filter(id => ids.includes(id)))], selection:{} };
+    } else if (state.session.phase === 'match') state.session.phase = 'study';
   }
   return state;
 }
@@ -2087,6 +3931,8 @@ function createPage() {
       this.reviewCount = 0;
       this.reviewTotal = 0;
       this.revealed = false;
+      this.wordPickerId = null;
+      this.matchFeedback = '';
       this.refresh();
     },
     onHide() { this.stopAudio(); this.persist(); },
@@ -2131,6 +3977,18 @@ function createPage() {
       })) : [];
       const nextLesson = result && content.lessons.find(item => item.location === result.location && !this.profile.completed[item.id]);
       const reviewPhrase = this.reviewQueue.length ? phraseIndex[this.reviewQueue[0]] : null;
+      const studyIds = activeLesson ? vocabulary.lessons[activeLesson.id] : [];
+      const studyWords = studyIds.map(id => Object.assign({}, phraseIndex[id], { saved:!!this.profile.saved[id] }));
+      const match = this.profile.session && this.profile.session.match;
+      const matchColumns = ['zh','py','en'].map(key => ({
+        key, label:{zh:'Chinese',py:'Pinyin',en:'Meaning'}[key],
+        cards: match ? match[key].map(id => ({id,column:key,label:phraseIndex[id][key],
+          matched:match.done.includes(id),selected:match.selection[key]===id})) : []
+      }));
+      const pickerPhrase = this.wordPickerId && audioPhrases[this.wordPickerId];
+      const pickerWords = pickerPhrase ? vocabulary.words.filter(word => pickerPhrase.zh.includes(word.zh))
+        .sort((a,b) => pickerPhrase.zh.indexOf(a.zh)-pickerPhrase.zh.indexOf(b.zh) || b.zh.length-a.zh.length)
+        .map(word => Object.assign({},word,{saved:!!this.profile.saved[word.audio]})) : [];
       this.setData({
         view: this.view, locations,
         location: Object.assign({}, location, { done: locations.find(item => item.id === location.id).done }),
@@ -2152,7 +4010,11 @@ function createPage() {
         nextLessonId: nextLesson ? nextLesson.id : '',
         allResultSaved: resultPhrases.length > 0 && resultPhrases.every(phrase => phrase.saved),
         reviewPhrase, reviewCount: this.reviewCount, reviewTotal: this.reviewTotal,
-        revealed: this.revealed, storageWarning: this.storageWarning || ''
+        revealed: this.revealed, storageWarning: this.storageWarning || '',
+        studyWords, matchColumns, matchDone:match ? match.done.length : 0,
+        matchTotal:studyIds.length, matchFeedback:this.matchFeedback,
+        matchReady:!!match && ['zh','py','en'].every(key => !!match.selection[key]),
+        pickerPhrase:pickerPhrase || null, pickerWords
       });
     },
     act(event) {
@@ -2174,10 +4036,10 @@ function createPage() {
         const lesson = content.lessons.find(item => item.id === data.id);
         if (!lesson) return;
         if (!this.profile.session || this.profile.session.lessonId !== lesson.id || data.restart) {
-          this.profile.session = { lessonId: lesson.id, nodeId: lesson.start, phrases: [], mistakes: 0 };
+          this.profile.session = { lessonId: lesson.id, nodeId: lesson.start, phrases: [], mistakes: 0, phase:'study' };
         }
         this.locationId = lesson.location;
-        this.view = 'dialogue';
+        this.view = this.profile.session.phase || 'dialogue';
         this.selection = -1;
         this.feedback = '';
         this.hint = false;
@@ -2187,7 +4049,7 @@ function createPage() {
         const session = this.profile.session;
         if (!session) return;
         this.locationId = content.lessons.find(item => item.id === session.lessonId).location;
-        this.view = 'dialogue';
+        this.view = session.phase || 'dialogue';
         this.selection = -1;
         this.feedback = '';
         this.dialogueTranslation = false;
@@ -2204,6 +4066,42 @@ function createPage() {
         this.translations[data.id] = !this.translations[data.id];
       } else if (action === 'audio') {
         return this.playAudio(data.id);
+      } else if (action === 'openWords' && audioPhrases[data.id]) {
+        this.wordPickerId = data.id;
+      } else if (action === 'closeWords') {
+        this.wordPickerId = null;
+      } else if (action === 'startMatching' && this.profile.session) {
+        const session = this.profile.session;
+        const ids = vocabulary.lessons[session.lessonId];
+        if (!session.match) session.match = {zh:shuffled(ids),py:shuffled(ids),en:shuffled(ids),done:[],selection:{}};
+        session.phase = 'match';
+        this.view = 'match';
+        this.matchFeedback = '';
+        this.persist();
+      } else if (action === 'matchPick' && this.profile.session && this.view === 'match') {
+        const match = this.profile.session.match;
+        if (['zh','py','en'].includes(data.column) && match[data.column].includes(data.id) && !match.done.includes(data.id)) {
+          match.selection[data.column] = data.id;
+          this.matchFeedback = '';
+        }
+      } else if (action === 'checkMatch' && this.profile.session && this.view === 'match') {
+        const match = this.profile.session.match;
+        const chosen = match.selection;
+        if (chosen.zh && chosen.py && chosen.en) {
+          if (chosen.zh === chosen.py && chosen.zh === chosen.en && !match.done.includes(chosen.zh)) {
+            match.done.push(chosen.zh);
+            match.selection = {};
+            this.matchFeedback = 'Correct match!';
+            this.persist();
+          } else this.matchFeedback = 'These do not belong together. Try another combination.';
+        }
+      } else if (action === 'backStudy' && this.profile.session) {
+        this.profile.session.phase = 'study'; this.view = 'study'; this.persist();
+      } else if (action === 'enterDialogue' && this.profile.session) {
+        const session = this.profile.session;
+        if (session.match && session.match.done.length === vocabulary.lessons[session.lessonId].length) {
+          session.phase = 'dialogue'; this.view = 'dialogue'; this.persist();
+        }
       } else if (action === 'savePhrase') {
         this.savePhrase(data.id);
         this.persist();
@@ -2235,9 +4133,11 @@ function createPage() {
         this.persist();
       }
       if (previousView !== this.view) this.translations = {};
+      if (previousView !== this.view) this.wordPickerId = null;
       this.refresh();
     },
     confirmAnswer() {
+      if (this.view !== 'dialogue') return;
       if (this.feedback) {
         this.selection = -1;
         this.feedback = '';
@@ -2311,7 +4211,7 @@ function createPage() {
 
 module.exports = { createPage, restore, freshState, phraseIndex, KEY };
 ; return module.exports; })();
-const wxml="<view class=\"app\">\n  <view wx:if=\"{{storageWarning}}\" class=\"notice\">{{storageWarning}}</view>\n\n  <view wx:if=\"{{view === 'map'}}\" class=\"map-screen\">\n    <view class=\"map-heading\">\n      <view class=\"eyebrow\">CHINESE THROUGH EVERYDAY LIFE</view>\n      <view class=\"title\">Explore the city</view>\n      <view class=\"subtitle\">Choose a place. Start a conversation.</view>\n      <view class=\"journey\"><text>{{completed}} of 18 dialogues</text><text>{{stamps}} / 6 city stamps</text></view>\n    </view>\n    <view class=\"city\">\n      <image class=\"city-image\" src=\"{{mapScene}}\" mode=\"aspectFill\"></image>\n      <button wx:for=\"{{locations}}\" wx:key=\"id\" class=\"map-pin {{item.selected ? 'is-selected' : ''}} {{item.done === 3 ? 'is-complete' : ''}}\" style=\"left:{{item.x}}%;top:{{item.y}}%;\" data-action=\"selectLocation\" data-id=\"{{item.id}}\" bindtap=\"act\">\n        <text wx:if=\"{{item.selected}}\" class=\"pin-dot\">●</text><text>{{item.name}}</text><text wx:if=\"{{item.done === 3}}\" class=\"pin-check\"> ✓</text>\n      </button>\n    </view>\n    <view class=\"selected-place\">\n      <view class=\"place-top\">\n        <image class=\"place-thumb\" src=\"{{scene}}\" mode=\"aspectFill\"></image>\n        <view class=\"place-copy\"><view class=\"location-name\">{{location.name}} <text>{{location.zh}}</text></view><view class=\"small\">{{location.description}}</view></view>\n      </view>\n      <button class=\"primary\" data-action=\"openLocation\" data-id=\"{{location.id}}\" bindtap=\"act\">Explore {{location.name}} <text>→</text></button>\n      <button wx:if=\"{{resumeTitle}}\" class=\"resume\" data-action=\"resume\" bindtap=\"act\">Continue “{{resumeTitle}}” →</button>\n    </view>\n  </view>\n\n  <view wx:if=\"{{view === 'location'}}\" class=\"location-screen\">\n    <view class=\"page-top\"><button class=\"back\" data-action=\"backMap\" bindtap=\"act\">←</button><text>{{location.name}}</text><text class=\"quiet\">{{location.zh}}</text></view>\n    <image class=\"location-hero\" src=\"{{scene}}\" mode=\"aspectFill\"></image>\n    <view class=\"padded\">\n      <view class=\"eyebrow\">YOUR NEXT CONVERSATION</view>\n      <view class=\"title\">{{location.name}}, in Chinese</view>\n      <view class=\"subtitle\">{{location.description}}</view>\n      <button wx:for=\"{{lessons}}\" wx:key=\"id\" class=\"lesson-row\" data-action=\"startLesson\" data-id=\"{{item.id}}\" bindtap=\"act\">\n        <view class=\"lesson-seal {{item.done ? 'completed-seal' : ''}}\">{{item.done ? '✓' : item.number}}</view>\n        <view class=\"lesson-copy\"><view class=\"lesson-name\">{{item.title}}</view><view class=\"small\">{{item.subtitle}}</view><view class=\"lesson-meta\">{{item.length}} turns · {{item.resume ? 'Resume your dialogue' : item.done ? 'Completed · practice again' : 'Ready to practice'}}</view></view>\n        <text class=\"arrow\">→</text>\n      </button>\n      <view class=\"learning-note\">Complete all three dialogues to collect your {{location.name}} stamp.</view>\n      <view wx:if=\"{{location.id === 'hospital'}}\" class=\"learning-note\">These fictional conversations are for language practice.</view>\n    </view>\n  </view>\n\n  <view wx:if=\"{{view === 'dialogue' && node}}\" class=\"dialogue-screen\">\n    <view class=\"page-top\"><button class=\"back\" data-action=\"exitLesson\" bindtap=\"act\">←</button><view class=\"dialogue-title\"><text>{{location.name}}</text><view class=\"small\">{{activeLesson.title}}</view></view><text class=\"turn-count\">{{stepNumber}} / {{activeLesson.length}}</text></view>\n    <view class=\"progress\"><view class=\"progress-fill\" style=\"width:{{progress}}%;\"></view></view>\n    <image class=\"dialogue-hero\" src=\"{{scene}}\" mode=\"aspectFill\"></image>\n    <view class=\"dialogue-body\">\n      <view class=\"speech\">\n        <view class=\"speaker\">{{location.partner}}</view>\n        <view class=\"speech-top\"><text class=\"chinese\">{{node.prompt.zh}}</text><button class=\"audio-button\" aria-label=\"Listen to the speaker\" data-action=\"audio\" data-id=\"{{node.prompt.audio}}\" bindtap=\"act\">♪</button></view>\n        <view wx:if=\"{{settings.pinyin}}\" class=\"pinyin\">{{node.prompt.py}}</view>\n        <view wx:if=\"{{dialogueTranslation}}\" class=\"translation\">{{node.prompt.en}}</view>\n        <button class=\"translation-toggle\" data-action=\"translateDialogue\" bindtap=\"act\">{{dialogueTranslation ? 'Hide translation' : 'Show translation'}}</button>\n        <button class=\"save-inline\" disabled=\"{{promptSaved}}\" data-action=\"savePhrase\" data-id=\"{{node.prompt.audio}}\" bindtap=\"act\">{{promptSaved ? '✓ Saved' : '＋ Save phrase'}}</button>\n      </view>\n      <view class=\"reply-heading\"><text>Choose your reply</text><button class=\"hint-button\" data-action=\"hint\" bindtap=\"act\">{{hint ? 'Hide hint' : 'Need a hint?'}}</button></view>\n      <view wx:if=\"{{hint}}\" class=\"hint\">{{node.hint}}</view>\n      <view wx:for=\"{{node.options}}\" wx:key=\"audio\" class=\"answer {{selection === index ? 'answer-selected' : ''}} {{feedback && selection === index ? 'answer-error' : ''}}\">\n        <button class=\"audio-button answer-audio\" aria-label=\"Listen to this reply\" data-action=\"audio\" data-id=\"{{item.audio}}\" bindtap=\"act\">♪</button>\n        <button class=\"answer-choice\" data-action=\"choose\" data-index=\"{{index}}\" bindtap=\"act\"><view class=\"answer-copy\"><view class=\"answer-zh\">{{item.zh}}</view><view wx:if=\"{{settings.pinyin}}\" class=\"answer-py\">{{item.py}}</view><view wx:if=\"{{dialogueTranslation}}\" class=\"answer-en\">{{item.en}}</view></view><view class=\"radio\"><view wx:if=\"{{selection === index}}\" class=\"radio-dot\"></view></view></button>\n      </view>\n      <view wx:if=\"{{feedback}}\" class=\"feedback\">{{feedback}}</view>\n      <button class=\"primary\" disabled=\"{{selection === -1}}\" data-action=\"confirm\" bindtap=\"act\">{{feedback ? 'Try again' : stepNumber === activeLesson.length ? 'Finish conversation' : 'Continue'}} →</button>\n      <view class=\"exit-note\">You can leave any time. Your place is saved.</view>\n    </view>\n  </view>\n\n  <view wx:if=\"{{view === 'result' && result}}\" class=\"padded result-screen\">\n    <view class=\"stamp\"><view class=\"stamp-zh\">{{location.zh}}</view><view class=\"stamp-name\">{{location.name}}</view><view class=\"stamp-check\">{{location.done === 3 ? '✓' : location.done + ' / 3'}}</view></view>\n    <view class=\"title centered\">Conversation complete!</view>\n    <view class=\"subtitle centered\">{{result.goal}}</view>\n    <view class=\"result-meta\">{{result.mistakes === 0 ? 'You understood every turn.' : 'You kept going and finished the conversation.'}}</view>\n    <view class=\"section-title\">Your phrases</view>\n    <view wx:for=\"{{resultPhrases}}\" wx:key=\"audio\" class=\"phrase\">\n      <view class=\"phrase-top\"><text class=\"answer-zh\">{{item.zh}}</text><button class=\"audio-button\" data-action=\"audio\" data-id=\"{{item.audio}}\" bindtap=\"act\">♪</button></view>\n      <view wx:if=\"{{settings.pinyin}}\" class=\"pinyin\">{{item.py}}</view>\n      <view wx:if=\"{{item.showTranslation}}\" class=\"translation\">{{item.en}}</view>\n      <button class=\"translation-toggle\" data-action=\"translatePhrase\" data-id=\"{{item.audio}}\" bindtap=\"act\">{{item.showTranslation ? 'Hide translation' : 'Show translation'}}</button>\n    </view>\n    <button class=\"outline\" disabled=\"{{allResultSaved}}\" data-action=\"saveAll\" bindtap=\"act\">{{allResultSaved ? '✓ Phrases saved to Dictionary' : '＋ Save all phrases'}}</button>\n    <button wx:if=\"{{nextLessonId}}\" class=\"primary\" data-action=\"startLesson\" data-id=\"{{nextLessonId}}\" bindtap=\"act\">Next conversation →</button>\n    <button wx:else class=\"primary\" data-action=\"backMap\" bindtap=\"act\">Back to the city →</button>\n    <button class=\"text-button\" data-action=\"startLesson\" data-id=\"{{result.lessonId}}\" data-restart=\"yes\" bindtap=\"act\">Practice again</button>\n    <button class=\"text-button\" data-action=\"backMap\" bindtap=\"act\">Back to locations</button>\n  </view>\n\n  <view wx:if=\"{{view === 'dictionary'}}\" class=\"padded dictionary-screen\">\n    <view class=\"eyebrow\">WORDS TO TAKE WITH YOU</view>\n    <view class=\"title\">Your dictionary</view>\n    <view class=\"subtitle\">{{savedCount}} saved phrases · {{due}} ready to review</view>\n    <button wx:if=\"{{due}}\" class=\"primary\" data-action=\"review\" bindtap=\"act\">Review {{due}} {{due === 1 ? 'phrase' : 'phrases'}} →</button>\n    <view wx:if=\"{{savedCount}}\" class=\"search-wrap\"><input class=\"search\" placeholder=\"Search Chinese, pinyin or English\" value=\"{{query}}\" bindinput=\"search\" confirm-type=\"search\"></input></view>\n    <view wx:if=\"{{savedCount}}\" class=\"filters\">\n      <button class=\"filter {{filter === 'all' ? 'filter-active' : ''}}\" data-action=\"filter\" data-id=\"all\" bindtap=\"act\">All</button>\n      <button wx:for=\"{{locations}}\" wx:key=\"id\" class=\"filter {{filter === item.id ? 'filter-active' : ''}}\" data-action=\"filter\" data-id=\"{{item.id}}\" bindtap=\"act\">{{item.name}}</button>\n    </view>\n    <view wx:if=\"{{!savedCount}}\" class=\"empty\">\n      <view class=\"empty-symbol\">字</view><view class=\"section-title\">Your first phrase is waiting</view><view class=\"subtitle\">Save useful phrases during a dialogue or after you finish one.</view>\n      <button class=\"primary\" data-action=\"backMap\" bindtap=\"act\">Explore the city →</button>\n    </view>\n    <view wx:elif=\"{{!words.length}}\" class=\"empty\"><view class=\"section-title\">No matching phrases</view><view class=\"subtitle\">Try another search or location.</view></view>\n    <view wx:for=\"{{words}}\" wx:key=\"audio\" class=\"phrase\">\n      <view class=\"word-meta\">{{item.locationName}} <text wx:if=\"{{item.dueNow}}\"> · Ready to review</text></view>\n      <view class=\"phrase-top\"><text class=\"answer-zh\">{{item.zh}}</text><button class=\"audio-button\" data-action=\"audio\" data-id=\"{{item.audio}}\" bindtap=\"act\">♪</button></view>\n      <view wx:if=\"{{settings.pinyin}}\" class=\"pinyin\">{{item.py}}</view>\n      <view wx:if=\"{{item.showTranslation}}\" class=\"translation\">{{item.en}}</view>\n      <button class=\"translation-toggle\" data-action=\"translatePhrase\" data-id=\"{{item.audio}}\" bindtap=\"act\">{{item.showTranslation ? 'Hide translation' : 'Show translation'}}</button>\n    </view>\n  </view>\n\n  <view wx:if=\"{{view === 'review'}}\" class=\"padded review-screen\">\n    <view class=\"page-top\"><button class=\"back\" data-action=\"tab\" data-view=\"dictionary\" bindtap=\"act\">←</button><text>Phrase practice</text><text class=\"turn-count\">{{reviewCount}} / {{reviewTotal}}</text></view>\n    <view wx:if=\"{{reviewPhrase}}\" class=\"review-content\">\n      <view class=\"eyebrow\">WHAT DOES THIS MEAN?</view>\n      <view class=\"review-card\"><view class=\"review-zh\">{{reviewPhrase.zh}}</view><button class=\"audio-button\" data-action=\"audio\" data-id=\"{{reviewPhrase.audio}}\" bindtap=\"act\">♪</button><view wx:if=\"{{revealed}}\" class=\"pinyin\">{{reviewPhrase.py}}</view><view wx:if=\"{{revealed}}\" class=\"translation\">{{reviewPhrase.en}}</view></view>\n      <button wx:if=\"{{!revealed}}\" class=\"primary\" data-action=\"reveal\" bindtap=\"act\">Show meaning</button>\n      <view wx:else><button class=\"primary\" data-action=\"rate\" data-remember=\"yes\" bindtap=\"act\">I remembered it</button><button class=\"outline\" data-action=\"rate\" data-remember=\"no\" bindtap=\"act\">Let’s practice it again</button></view>\n    </view>\n    <view wx:else class=\"empty\"><view class=\"empty-symbol\">✓</view><view class=\"title\">Practice complete</view><view class=\"subtitle\">{{reviewCount ? 'You have reviewed today’s phrases. Come back as they become due.' : 'Your saved phrases are up to date.'}}</view><button class=\"primary\" data-action=\"tab\" data-view=\"dictionary\" bindtap=\"act\">Back to dictionary</button></view>\n  </view>\n\n  <view wx:if=\"{{view === 'settings'}}\" class=\"padded settings-screen\">\n    <view class=\"eyebrow\">MAKE YOURSELF AT HOME</view><view class=\"title\">Settings</view><view class=\"subtitle\">Learn at your own pace.</view>\n    <view class=\"setting-row\"><view><view class=\"section-title\">Show pinyin</view><view class=\"small\">Read the pronunciation above the translation.</view></view><switch checked=\"{{settings.pinyin}}\" color=\"#34774b\" data-key=\"pinyin\" bindchange=\"setting\"></switch></view>\n    <view class=\"setting-row\"><view><view class=\"section-title\">Translation on demand</view><view class=\"small\">Tap Show translation in a dialogue or beneath a saved phrase.</view></view></view>\n    <view class=\"setting-row\"><view><view class=\"section-title\">Audio</view><view class=\"small\">Listen to the Chinese phrases.</view></view><switch checked=\"{{settings.sound}}\" color=\"#34774b\" data-key=\"sound\" bindchange=\"setting\"></switch></view>\n    <view class=\"setting-row\"><view><view class=\"section-title\">Slower playback</view><view class=\"small\">Listen at a more relaxed pace.</view></view><switch checked=\"{{settings.slow}}\" color=\"#34774b\" data-key=\"slow\" bindchange=\"setting\"></switch></view>\n    <view class=\"section-title passport-heading\">Your city passport</view><view class=\"small\">{{completed}} / 18 dialogues complete. Collect a stamp by completing all three dialogues in a location.</view>\n    <view class=\"passport\"><view wx:for=\"{{locations}}\" wx:key=\"id\" class=\"passport-stamp {{item.done === 3 ? 'earned' : ''}}\"><view>{{item.zh}}</view><text>{{item.name}}</text><text>{{item.done}} / 3</text></view></view>\n    <view class=\"about\"><view class=\"about-name\">小朋友</view><view class=\"small\">Chinese through everyday life.</view><view class=\"small\">Progress and saved phrases stay on this device.</view></view>\n  </view>\n\n  <view wx:if=\"{{view === 'map' || view === 'location' || view === 'dictionary' || view === 'settings'}}\" class=\"bottom-nav\">\n    <button class=\"nav-item {{view === 'map' || view === 'location' ? 'nav-active' : ''}}\" data-action=\"tab\" data-view=\"map\" bindtap=\"act\"><text class=\"nav-icon\">⌖</text><text>Locations</text></button>\n    <button class=\"nav-item {{view === 'dictionary' ? 'nav-active' : ''}}\" data-action=\"tab\" data-view=\"dictionary\" bindtap=\"act\"><text class=\"nav-icon\">▤</text><text>Dictionary</text></button>\n    <button class=\"nav-item {{view === 'settings' ? 'nav-active' : ''}}\" data-action=\"tab\" data-view=\"settings\" bindtap=\"act\"><text class=\"nav-icon\">⚙</text><text>Settings</text></button>\n  </view>\n</view>\n";
+const wxml="<view class=\"app\">\n  <view wx:if=\"{{storageWarning}}\" class=\"notice\">{{storageWarning}}</view>\n\n  <view wx:if=\"{{view === 'map'}}\" class=\"map-screen\">\n    <view class=\"map-heading\">\n      <view class=\"eyebrow\">CHINESE THROUGH EVERYDAY LIFE</view>\n      <view class=\"title\">Explore the city</view>\n      <view class=\"subtitle\">Choose a place. Start a conversation.</view>\n      <view class=\"journey\"><text>{{completed}} of 18 dialogues</text><text>{{stamps}} / 6 city stamps</text></view>\n    </view>\n    <view class=\"city\">\n      <image class=\"city-image\" src=\"{{mapScene}}\" mode=\"aspectFill\"></image>\n      <button wx:for=\"{{locations}}\" wx:key=\"id\" class=\"map-pin {{item.selected ? 'is-selected' : ''}} {{item.done === 3 ? 'is-complete' : ''}}\" style=\"left:{{item.x}}%;top:{{item.y}}%;\" data-action=\"selectLocation\" data-id=\"{{item.id}}\" bindtap=\"act\">\n        <text wx:if=\"{{item.selected}}\" class=\"pin-dot\">●</text><text>{{item.name}}</text><text wx:if=\"{{item.done === 3}}\" class=\"pin-check\"> ✓</text>\n      </button>\n    </view>\n    <view class=\"selected-place\">\n      <view class=\"place-top\">\n        <image class=\"place-thumb\" src=\"{{scene}}\" mode=\"aspectFill\"></image>\n        <view class=\"place-copy\"><view class=\"location-name\">{{location.name}} <text>{{location.zh}}</text></view><view class=\"small\">{{location.description}}</view></view>\n      </view>\n      <button class=\"primary\" data-action=\"openLocation\" data-id=\"{{location.id}}\" bindtap=\"act\">Explore {{location.name}} <text>→</text></button>\n      <button wx:if=\"{{resumeTitle}}\" class=\"resume\" data-action=\"resume\" bindtap=\"act\">Continue “{{resumeTitle}}” →</button>\n    </view>\n  </view>\n\n  <view wx:if=\"{{view === 'location'}}\" class=\"location-screen\">\n    <view class=\"page-top\"><button class=\"back\" data-action=\"backMap\" bindtap=\"act\">←</button><text>{{location.name}}</text><text class=\"quiet\">{{location.zh}}</text></view>\n    <image class=\"location-hero\" src=\"{{scene}}\" mode=\"aspectFill\"></image>\n    <view class=\"padded\">\n      <view class=\"eyebrow\">YOUR NEXT CONVERSATION</view>\n      <view class=\"title\">{{location.name}}, in Chinese</view>\n      <view class=\"subtitle\">{{location.description}}</view>\n      <button wx:for=\"{{lessons}}\" wx:key=\"id\" class=\"lesson-row\" data-action=\"startLesson\" data-id=\"{{item.id}}\" bindtap=\"act\">\n        <view class=\"lesson-seal {{item.done ? 'completed-seal' : ''}}\">{{item.done ? '✓' : item.number}}</view>\n        <view class=\"lesson-copy\"><view class=\"lesson-name\">{{item.title}}</view><view class=\"small\">{{item.subtitle}}</view><view class=\"lesson-meta\">{{item.length}} turns · {{item.resume ? 'Resume your dialogue' : item.done ? 'Completed · practice again' : 'Ready to practice'}}</view></view>\n        <text class=\"arrow\">→</text>\n      </button>\n      <view class=\"learning-note\">Complete all three dialogues to collect your {{location.name}} stamp.</view>\n      <view wx:if=\"{{location.id === 'hospital'}}\" class=\"learning-note\">These fictional conversations are for language practice.</view>\n    </view>\n  </view>\n\n  <view wx:if=\"{{(view === 'study' || view === 'match') && activeLesson}}\" class=\"padded preparation\">\n    <view class=\"page-top\"><button class=\"back\" data-action=\"exitLesson\" bindtap=\"act\">←</button><text>{{location.name}}</text></view>\n    <view class=\"eyebrow\">{{view === 'study' ? '1 · WORD GUIDE' : '2 · MATCH THE WORDS'}}</view>\n    <view class=\"title\">{{activeLesson.title}}</view>\n    <view wx:if=\"{{view === 'study'}}\">\n      <view class=\"subtitle\">Learn these words before your conversation.</view>\n      <view wx:for=\"{{studyWords}}\" wx:key=\"audio\" class=\"phrase\">\n        <view class=\"phrase-top\"><text class=\"answer-zh\">{{item.zh}}</text><button class=\"audio-button\" data-action=\"audio\" data-id=\"{{item.audio}}\" bindtap=\"act\">♪</button></view>\n        <view class=\"pinyin\">{{item.py}}</view><view class=\"translation\">{{item.en}}</view>\n        <button class=\"save-inline\" disabled=\"{{item.saved}}\" data-action=\"savePhrase\" data-id=\"{{item.audio}}\" bindtap=\"act\">{{item.saved ? '✓ Word saved' : '＋ Save word'}}</button>\n      </view>\n      <button class=\"primary\" data-action=\"startMatching\" bindtap=\"act\">Practice these words</button>\n    </view>\n    <view wx:else>\n      <view class=\"subtitle\">Choose one word, its pinyin and its meaning. Then check your match.</view>\n      <view class=\"match-count\">{{matchDone}} / {{matchTotal}} matched</view>\n      <view class=\"match-board\"><view wx:for=\"{{matchColumns}}\" wx:key=\"key\" class=\"match-column\">\n        <view class=\"match-label\">{{item.label}}</view>\n        <button wx:for=\"{{item.cards}}\" wx:key=\"id\" class=\"match-card {{item.selected ? 'match-selected' : ''}} {{item.matched ? 'match-complete' : ''}}\" disabled=\"{{item.matched}}\" data-action=\"matchPick\" data-column=\"{{item.column}}\" data-id=\"{{item.id}}\" bindtap=\"act\">{{item.label}}<text wx:if=\"{{item.matched}}\"> ✓</text></button>\n      </view></view>\n      <view class=\"hint\" role=\"status\">{{matchFeedback}}</view>\n      <button wx:if=\"{{matchDone !== matchTotal}}\" class=\"primary\" disabled=\"{{!matchReady}}\" data-action=\"checkMatch\" bindtap=\"act\">Check match</button>\n      <button wx:else class=\"primary\" data-action=\"enterDialogue\" bindtap=\"act\">Start dialogue</button>\n      <button class=\"text-button\" data-action=\"backStudy\" bindtap=\"act\">Review word guide</button>\n    </view>\n  </view>\n\n  <view wx:if=\"{{view === 'dialogue' && node}}\" class=\"dialogue-screen\">\n    <view class=\"page-top\"><button class=\"back\" data-action=\"exitLesson\" bindtap=\"act\">←</button><view class=\"dialogue-title\"><text>{{location.name}}</text><view class=\"small\">{{activeLesson.title}}</view></view><text class=\"turn-count\">{{stepNumber}} / {{activeLesson.length}}</text></view>\n    <view class=\"progress\"><view class=\"progress-fill\" style=\"width:{{progress}}%;\"></view></view>\n    <image class=\"dialogue-hero\" src=\"{{scene}}\" mode=\"aspectFill\"></image>\n    <view class=\"dialogue-body\">\n      <view class=\"speech\">\n        <view class=\"speaker\">{{location.partner}}</view>\n        <view class=\"speech-top\"><text class=\"chinese\">{{node.prompt.zh}}</text><button class=\"audio-button\" aria-label=\"Listen to the speaker\" data-action=\"audio\" data-id=\"{{node.prompt.audio}}\" bindtap=\"act\">♪</button></view>\n        <view wx:if=\"{{settings.pinyin}}\" class=\"pinyin\">{{node.prompt.py}}</view>\n        <view wx:if=\"{{dialogueTranslation}}\" class=\"translation\">{{node.prompt.en}}</view>\n        <button class=\"translation-toggle\" data-action=\"translateDialogue\" bindtap=\"act\">{{dialogueTranslation ? 'Hide translation' : 'Show translation'}}</button>\n        <button class=\"save-inline\" data-action=\"openWords\" data-id=\"{{node.prompt.audio}}\" bindtap=\"act\">＋ Choose words to save</button>\n      </view>\n      <view class=\"reply-heading\"><text>Choose your reply</text><button class=\"hint-button\" data-action=\"hint\" bindtap=\"act\">{{hint ? 'Hide hint' : 'Need a hint?'}}</button></view>\n      <view wx:if=\"{{hint}}\" class=\"hint\">{{node.hint}}</view>\n      <view wx:for=\"{{node.options}}\" wx:key=\"audio\" class=\"answer {{selection === index ? 'answer-selected' : ''}} {{feedback && selection === index ? 'answer-error' : ''}}\">\n        <button class=\"audio-button answer-audio\" aria-label=\"Listen to this reply\" data-action=\"audio\" data-id=\"{{item.audio}}\" bindtap=\"act\">♪</button>\n        <button class=\"answer-choice\" data-action=\"choose\" data-index=\"{{index}}\" bindtap=\"act\"><view class=\"answer-copy\"><view class=\"answer-zh\">{{item.zh}}</view><view wx:if=\"{{settings.pinyin}}\" class=\"answer-py\">{{item.py}}</view><view wx:if=\"{{dialogueTranslation}}\" class=\"answer-en\">{{item.en}}</view></view><view class=\"radio\"><view wx:if=\"{{selection === index}}\" class=\"radio-dot\"></view></view></button>\n        <button class=\"word-link\" data-action=\"openWords\" data-id=\"{{item.audio}}\" bindtap=\"act\">Words</button>\n      </view>\n      <view wx:if=\"{{feedback}}\" class=\"feedback\">{{feedback}}</view>\n      <button class=\"primary\" disabled=\"{{selection === -1}}\" data-action=\"confirm\" bindtap=\"act\">{{feedback ? 'Try again' : stepNumber === activeLesson.length ? 'Finish conversation' : 'Continue'}} →</button>\n      <view class=\"exit-note\">You can leave any time. Your place is saved.</view>\n    </view>\n  </view>\n\n  <view wx:if=\"{{view === 'result' && result}}\" class=\"padded result-screen\">\n    <view class=\"stamp\"><view class=\"stamp-zh\">{{location.zh}}</view><view class=\"stamp-name\">{{location.name}}</view><view class=\"stamp-check\">{{location.done === 3 ? '✓' : location.done + ' / 3'}}</view></view>\n    <view class=\"title centered\">Conversation complete!</view>\n    <view class=\"subtitle centered\">{{result.goal}}</view>\n    <view class=\"result-meta\">{{result.mistakes === 0 ? 'You understood every turn.' : 'You kept going and finished the conversation.'}}</view>\n    <view class=\"section-title\">Your phrases</view>\n    <view wx:for=\"{{resultPhrases}}\" wx:key=\"audio\" class=\"phrase\">\n      <view class=\"phrase-top\"><text class=\"answer-zh\">{{item.zh}}</text><button class=\"audio-button\" data-action=\"audio\" data-id=\"{{item.audio}}\" bindtap=\"act\">♪</button></view>\n      <view wx:if=\"{{settings.pinyin}}\" class=\"pinyin\">{{item.py}}</view>\n      <view wx:if=\"{{item.showTranslation}}\" class=\"translation\">{{item.en}}</view>\n      <button class=\"translation-toggle\" data-action=\"translatePhrase\" data-id=\"{{item.audio}}\" bindtap=\"act\">{{item.showTranslation ? 'Hide translation' : 'Show translation'}}</button>\n      <button class=\"save-inline\" data-action=\"openWords\" data-id=\"{{item.audio}}\" bindtap=\"act\">＋ Choose words to save</button>\n    </view>\n    <button class=\"outline\" disabled=\"{{allResultSaved}}\" data-action=\"saveAll\" bindtap=\"act\">{{allResultSaved ? '✓ Phrases saved to Dictionary' : '＋ Save all phrases'}}</button>\n    <button wx:if=\"{{nextLessonId}}\" class=\"primary\" data-action=\"startLesson\" data-id=\"{{nextLessonId}}\" bindtap=\"act\">Next conversation →</button>\n    <button wx:else class=\"primary\" data-action=\"backMap\" bindtap=\"act\">Back to the city →</button>\n    <button class=\"text-button\" data-action=\"startLesson\" data-id=\"{{result.lessonId}}\" data-restart=\"yes\" bindtap=\"act\">Practice again</button>\n    <button class=\"text-button\" data-action=\"backMap\" bindtap=\"act\">Back to locations</button>\n  </view>\n\n  <view wx:if=\"{{view === 'dictionary'}}\" class=\"padded dictionary-screen\">\n    <view class=\"eyebrow\">WORDS TO TAKE WITH YOU</view>\n    <view class=\"title\">Your dictionary</view>\n    <view class=\"subtitle\">{{savedCount}} saved entries · {{due}} ready to review</view>\n    <button wx:if=\"{{due}}\" class=\"primary\" data-action=\"review\" bindtap=\"act\">Review {{due}} {{due === 1 ? 'entry' : 'entries'}} →</button>\n    <view wx:if=\"{{savedCount}}\" class=\"search-wrap\"><input class=\"search\" placeholder=\"Search Chinese, pinyin or English\" value=\"{{query}}\" bindinput=\"search\" confirm-type=\"search\"></input></view>\n    <view wx:if=\"{{savedCount}}\" class=\"filters\">\n      <button class=\"filter {{filter === 'all' ? 'filter-active' : ''}}\" data-action=\"filter\" data-id=\"all\" bindtap=\"act\">All</button>\n      <button wx:for=\"{{locations}}\" wx:key=\"id\" class=\"filter {{filter === item.id ? 'filter-active' : ''}}\" data-action=\"filter\" data-id=\"{{item.id}}\" bindtap=\"act\">{{item.name}}</button>\n    </view>\n    <view wx:if=\"{{!savedCount}}\" class=\"empty\">\n      <view class=\"empty-symbol\">字</view><view class=\"section-title\">Your first word is waiting</view><view class=\"subtitle\">Choose useful words from a dialogue or its word guide.</view>\n      <button class=\"primary\" data-action=\"backMap\" bindtap=\"act\">Explore the city →</button>\n    </view>\n    <view wx:elif=\"{{!words.length}}\" class=\"empty\"><view class=\"section-title\">No matching phrases</view><view class=\"subtitle\">Try another search or location.</view></view>\n    <view wx:for=\"{{words}}\" wx:key=\"audio\" class=\"phrase\">\n      <view class=\"word-meta\">{{item.locationName}} <text wx:if=\"{{item.dueNow}}\"> · Ready to review</text></view>\n      <view class=\"phrase-top\"><text class=\"answer-zh\">{{item.zh}}</text><button class=\"audio-button\" data-action=\"audio\" data-id=\"{{item.audio}}\" bindtap=\"act\">♪</button></view>\n      <view wx:if=\"{{settings.pinyin}}\" class=\"pinyin\">{{item.py}}</view>\n      <view wx:if=\"{{item.showTranslation}}\" class=\"translation\">{{item.en}}</view>\n      <button class=\"translation-toggle\" data-action=\"translatePhrase\" data-id=\"{{item.audio}}\" bindtap=\"act\">{{item.showTranslation ? 'Hide translation' : 'Show translation'}}</button>\n    </view>\n  </view>\n\n  <view wx:if=\"{{view === 'review'}}\" class=\"padded review-screen\">\n    <view class=\"page-top\"><button class=\"back\" data-action=\"tab\" data-view=\"dictionary\" bindtap=\"act\">←</button><text>Dictionary practice</text><text class=\"turn-count\">{{reviewCount}} / {{reviewTotal}}</text></view>\n    <view wx:if=\"{{reviewPhrase}}\" class=\"review-content\">\n      <view class=\"eyebrow\">WHAT DOES THIS MEAN?</view>\n      <view class=\"review-card\"><view class=\"review-zh\">{{reviewPhrase.zh}}</view><button class=\"audio-button\" data-action=\"audio\" data-id=\"{{reviewPhrase.audio}}\" bindtap=\"act\">♪</button><view wx:if=\"{{revealed}}\" class=\"pinyin\">{{reviewPhrase.py}}</view><view wx:if=\"{{revealed}}\" class=\"translation\">{{reviewPhrase.en}}</view></view>\n      <button wx:if=\"{{!revealed}}\" class=\"primary\" data-action=\"reveal\" bindtap=\"act\">Show meaning</button>\n      <view wx:else><button class=\"primary\" data-action=\"rate\" data-remember=\"yes\" bindtap=\"act\">I remembered it</button><button class=\"outline\" data-action=\"rate\" data-remember=\"no\" bindtap=\"act\">Let’s practice it again</button></view>\n    </view>\n    <view wx:else class=\"empty\"><view class=\"empty-symbol\">✓</view><view class=\"title\">Practice complete</view><view class=\"subtitle\">{{reviewCount ? 'You have reviewed today’s phrases. Come back as they become due.' : 'Your saved phrases are up to date.'}}</view><button class=\"primary\" data-action=\"tab\" data-view=\"dictionary\" bindtap=\"act\">Back to dictionary</button></view>\n  </view>\n\n  <view wx:if=\"{{view === 'settings'}}\" class=\"padded settings-screen\">\n    <view class=\"eyebrow\">MAKE YOURSELF AT HOME</view><view class=\"title\">Settings</view><view class=\"subtitle\">Learn at your own pace.</view>\n    <view class=\"setting-row\"><view><view class=\"section-title\">Show pinyin</view><view class=\"small\">Read the pronunciation above the translation.</view></view><switch checked=\"{{settings.pinyin}}\" color=\"#34774b\" data-key=\"pinyin\" bindchange=\"setting\"></switch></view>\n    <view class=\"setting-row\"><view><view class=\"section-title\">Translation on demand</view><view class=\"small\">Tap Show translation in a dialogue or beneath a saved phrase.</view></view></view>\n    <view class=\"setting-row\"><view><view class=\"section-title\">Audio</view><view class=\"small\">Listen to the Chinese phrases.</view></view><switch checked=\"{{settings.sound}}\" color=\"#34774b\" data-key=\"sound\" bindchange=\"setting\"></switch></view>\n    <view class=\"setting-row\"><view><view class=\"section-title\">Slower playback</view><view class=\"small\">Listen at a more relaxed pace.</view></view><switch checked=\"{{settings.slow}}\" color=\"#34774b\" data-key=\"slow\" bindchange=\"setting\"></switch></view>\n    <view class=\"section-title passport-heading\">Your city passport</view><view class=\"small\">{{completed}} / 18 dialogues complete. Collect a stamp by completing all three dialogues in a location.</view>\n    <view class=\"passport\"><view wx:for=\"{{locations}}\" wx:key=\"id\" class=\"passport-stamp {{item.done === 3 ? 'earned' : ''}}\"><view>{{item.zh}}</view><text>{{item.name}}</text><text>{{item.done}} / 3</text></view></view>\n    <view class=\"about\"><view class=\"about-name\">小朋友</view><view class=\"small\">Chinese through everyday life.</view><view class=\"small\">Progress and saved phrases stay on this device.</view></view>\n  </view>\n\n  <view wx:if=\"{{view === 'map' || view === 'location' || view === 'dictionary' || view === 'settings'}}\" class=\"bottom-nav\">\n    <button class=\"nav-item {{view === 'map' || view === 'location' ? 'nav-active' : ''}}\" data-action=\"tab\" data-view=\"map\" bindtap=\"act\"><text class=\"nav-icon\">⌖</text><text>Locations</text></button>\n    <button class=\"nav-item {{view === 'dictionary' ? 'nav-active' : ''}}\" data-action=\"tab\" data-view=\"dictionary\" bindtap=\"act\"><text class=\"nav-icon\">▤</text><text>Dictionary</text></button>\n    <button class=\"nav-item {{view === 'settings' ? 'nav-active' : ''}}\" data-action=\"tab\" data-view=\"settings\" bindtap=\"act\"><text class=\"nav-icon\">⚙</text><text>Settings</text></button>\n  </view>\n  <view wx:if=\"{{pickerPhrase}}\" class=\"word-overlay\">\n    <view class=\"word-sheet\">\n      <view class=\"phrase-top\"><view class=\"section-title\">Choose a word</view><button class=\"text-button\" data-action=\"closeWords\" bindtap=\"act\">Done</button></view>\n      <view class=\"picker-source\">{{pickerPhrase.zh}}</view>\n      <view class=\"small\">Save the words you want to practise.</view>\n      <view wx:for=\"{{pickerWords}}\" wx:key=\"audio\" class=\"phrase\">\n        <view class=\"phrase-top\"><text class=\"answer-zh\">{{item.zh}}</text><button class=\"audio-button\" data-action=\"audio\" data-id=\"{{item.audio}}\" bindtap=\"act\">♪</button></view>\n        <view class=\"pinyin\">{{item.py}}</view><view class=\"translation\">{{item.en}}</view>\n        <button class=\"save-inline\" disabled=\"{{item.saved}}\" data-action=\"savePhrase\" data-id=\"{{item.audio}}\" bindtap=\"act\">{{item.saved ? '✓ Word saved' : '＋ Save word'}}</button>\n      </view>\n    </view>\n  </view>\n</view>\n";
 function setScale() {
   document.documentElement.style.setProperty('--rpx', Math.min(500, innerWidth) / 750 + 'px');
 }
@@ -2469,7 +4369,8 @@ function connectTelegram() {
   tg.BackButton.onClick(() => {
     let action = 'backMap';
     const data = {};
-    if (game.view === 'dialogue') action = 'exitLesson';
+    if (game.wordPickerId) action = 'closeWords';
+    else if (['dialogue','study','match'].includes(game.view)) action = 'exitLesson';
     if (game.view === 'review') {
       action = 'tab';
       data.view = 'dictionary';

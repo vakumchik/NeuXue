@@ -11,6 +11,8 @@ The [browser version](https://xiaopengyou-chinese-city-olesya.elatedhyssop8.chat
 ## Included features
 
 - Six illustrated locations and eighteen dialogues.
+- A vocabulary guide and a three-column matching exercise before each dialogue.
+- Saving individual words from dialogue lines, with pinyin and translation.
 - Chinese text, optional pinyin and English translation on demand.
 - Audio for the other speaker and every selectable user reply.
 - Feedback on incorrect answers and hints.
@@ -23,7 +25,7 @@ Progress stays on the device and browser where the game is played.
 
 - index.html contains the complete interface, dialogue content and game logic.
 - assets contains the city map and character scenes.
-- voice contains 168 Mandarin MP3 recordings.
+- voice contains 315 Mandarin MP3 recordings.
 
 ## Run locally
 
